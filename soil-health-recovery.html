@@ -8,36 +8,405 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
   <style>
     main.container { margin-top: 100px; padding-top: 2rem; padding-bottom: 3rem; }
-    @media(max-width: 768px) { main.container { margin-top: 80px; } }
+    @media(max-width: 768px) {
+      main.container { margin-top: 80px; }
+      .data-table { font-size: 0.82rem; }
+      .data-table th, .data-table td { padding: 8px 6px; }
+    }
     body:not(.tamil) main span.lang-en, body.tamil main span.lang-ta { display: inline; }
     .crumb { font-size: 0.85rem; color: #888; margin-bottom: 0.4rem; }
     h1 { font-size: 1.8rem; font-weight: 600; margin-bottom: 0.6rem; }
-    .sub { font-size: 1rem; color: #555; line-height: 1.7; margin-bottom: 1.5rem; max-width: 760px; }
-    .soon { display: inline-block; font-size: 0.8rem; padding: 4px 12px; border-radius: 20px; background: #fce8d1; color: #854F0B; font-weight: 500; margin-bottom: 1rem; }
-    .plan-box { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 1.2rem 1.4rem; max-width: 760px; }
-    .plan-box h2 { font-size: 1.05rem; margin-bottom: 0.6rem; }
-    .plan-box li { margin: 0 0 0.45rem 1.1rem; line-height: 1.5; color: #333; }
+    .sub { font-size: 1rem; color: #555; line-height: 1.7; margin-bottom: 1.2rem; max-width: 820px; }
+    .step-head { display: flex; align-items: center; gap: 12px; margin: 2.6rem 0 0.9rem; scroll-margin-top: 100px; }
+    .step-no { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; background: #2d6a4f; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .step-head h2 { font-size: 1.35rem; font-weight: 600; color: #1f3d2b; margin: 0; }
+    .section-title { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #999; margin: 1.6rem 0 0.7rem; }
+    .card { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 1.2rem 1.4rem; margin-bottom: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .card p { line-height: 1.7; color: #333; margin-bottom: 0.6rem; }
+    .card p:last-child { margin-bottom: 0; }
+    .card h3 { font-size: 1.05rem; margin-bottom: 0.6rem; color: #2d6a4f; }
+    .card ul, .card ol { margin: 0; }
+    .card li { margin: 0 0 0.5rem 1.2rem; line-height: 1.55; color: #333; }
+    .table-wrap { overflow-x: auto; margin-top: 0.4rem; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .data-table th, .data-table td { border-bottom: 1px solid #eee; padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5; }
+    .data-table th { background: #f5f5f5; font-weight: 600; color: #555; }
+    .data-table td:first-child { font-weight: 600; color: #444; }
+    .data-table tr.ideal td { background: #eef7ee; }
+    .note { font-size: 0.88rem; color: #2e6b27; background: #e8f5e9; border-radius: 8px; padding: 10px 12px; margin-top: 0.9rem; line-height: 1.55; }
+    .warn { font-size: 0.88rem; color: #854F0B; background: #fdf4e6; border-radius: 8px; padding: 10px 12px; margin-top: 0.9rem; line-height: 1.55; }
+    .pick-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 0.5rem; }
+    .pick { display: block; background: #f5f5f5; border-radius: 10px; padding: 0.8rem 1rem; color: inherit; text-decoration: none; }
+    a.pick:hover { background: #e8f5e9; }
+    .pick-lbl { font-size: 0.8rem; color: #888; margin-bottom: 0.25rem; }
+    .pick-val { font-weight: 600; color: #2d6a4f; line-height: 1.4; }
+    .golden { background: #2d6a4f; color: #fff; border-radius: 12px; padding: 1.1rem 1.4rem; margin: 1rem 0; line-height: 1.6; font-size: 1.02rem; }
+    .golden b { color: #d8f3dc; }
 
+    /* Media slots (filled from js/page-media.js) */
+    .media-slot { margin: 1rem 0 1.2rem; max-width: 820px; }
+    .media-fig { margin: 0; background: #fff; border: 1px solid #e4e4e4; border-radius: 12px; overflow: hidden; }
+    .media-fig img { display: block; width: 100%; height: auto; max-height: 440px; object-fit: cover; background: #f3f3f3; }
+    .media-fig.media-contain img { max-height: none; object-fit: contain; background: #fbfaf6; }
+    .media-fig figcaption { font-size: 0.86rem; color: #555; padding: 0.6rem 0.9rem; line-height: 1.5; }
+    .media-credit { display: block; color: #999; font-size: 0.75rem; margin-top: 2px; }
+    .media-credit a { color: #999; }
+    .media-video-btn { display: flex; align-items: center; gap: 6px; margin: 0 0.9rem 0.9rem; padding: 0.55rem 1rem; border: 0; border-radius: 22px; background: #c4302b; color: #fff; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .media-video-btn:hover { background: #a52722; }
+    .media-video { position: relative; padding-top: 56.25%; }
+    .media-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   </style>
 </head>
 <body>
 
-<main class="container">
+<main class="container" data-media-page="soil-health-recovery">
   <div class="crumb"><span class="lang-en">Organic Conversion</span><span class="lang-ta">இயற்கைக்கு மாற்றம்</span></div>
   <h1><span class="lang-en">Soil testing & soil health recovery</span><span class="lang-ta">மண் பரிசோதனை & மண் வள மீட்பு</span></h1>
-  <span class="soon"><span class="lang-en">Guide coming soon</span><span class="lang-ta">வழிகாட்டி விரைவில்</span></span>
-  <p class="sub"><span class="lang-en">Testing the soil and rebuilding organic carbon and soil life after years of chemical use.</span><span class="lang-ta">பல ஆண்டு ரசாயனப் பயன்பாட்டுக்குப் பின் மண்ணைப் பரிசோதித்து, கரிமக் கரிமம் மற்றும் மண் உயிர்களை மீட்டெடுத்தல்.</span></p>
-  <div class="plan-box">
-    <h2><span class="lang-en">This page will cover</span><span class="lang-ta">இந்தப் பக்கத்தில் இடம்பெறுவது</span></h2>
+  <p class="sub">
+    <span class="lang-en">A practical guide to testing your soil, understanding the report, and bringing chemically damaged land back to life with natural methods.</span>
+    <span class="lang-ta">மண்ணைப் பரிசோதித்து, அறிக்கையைப் புரிந்துகொண்டு, ரசாயனத்தால் பாதிக்கப்பட்ட நிலத்தை இயற்கை முறைகளில் மீண்டும் உயிர்ப்பிக்கும் நடைமுறை வழிகாட்டி.</span>
+  </p>
+
+  <div class="media-slot" data-slot="hero"></div>
+
+  <!-- INTRODUCTION -->
+  <div class="section-title"><span class="lang-en">Why soil health matters</span><span class="lang-ta">மண் வளம் ஏன் முக்கியம்</span></div>
+  <div class="card">
+    <p>
+      <span class="lang-en">Healthy soil is alive. It holds water, feeds plants and is full of earthworms and helpful microbes. Years of chemical fertilisers and pesticides slowly damage this living system — the land becomes hard, dry and dependent on more and more inputs.</span>
+      <span class="lang-ta">ஆரோக்கியமான மண் உயிருள்ளது. அது நீரைத் தேக்கி, பயிர்களுக்கு உணவளித்து, மண்புழுக்களும் நன்மை செய்யும் நுண்ணுயிர்களும் நிறைந்ததாக இருக்கும். பல ஆண்டு ரசாயன உரங்களும் பூச்சிக்கொல்லிகளும் இந்த உயிர் அமைப்பை மெல்ல அழிக்கின்றன — நிலம் கடினமாகி, வறண்டு, மேலும் மேலும் இடுபொருட்களைச் சார்ந்ததாகிறது.</span>
+    </p>
+    <p>
+      <span class="lang-en">The good news: soil can recover. In the natural farming practice taught by <b>G. Nammalvar</b> and carried forward by <b>Vanagam</b>, even badly chemically damaged land can be brought back to life in <b>less than a year</b> with the right methods.</span>
+      <span class="lang-ta">நல்ல செய்தி: மண் மீண்டு வரும். <b>கோ. நம்மாழ்வார்</b> கற்பித்து, <b>வானகம்</b> தொடர்ந்து முன்னெடுக்கும் இயற்கை வேளாண் முறையில், கடுமையாக ரசாயனத்தால் பாதிக்கப்பட்ட நிலத்தையும் சரியான முறைகளால் <b>ஓராண்டுக்குள்</b> மீண்டும் உயிர்ப்பிக்க முடியும்.</span>
+    </p>
+  </div>
+
+  <div class="pick-list">
+    <a class="pick" href="#step1"><div class="pick-lbl"><span class="lang-en">Step 1</span><span class="lang-ta">படி 1</span></div><div class="pick-val"><span class="lang-en">Test your soil</span><span class="lang-ta">மண்ணைப் பரிசோதியுங்கள்</span></div></a>
+    <a class="pick" href="#step2"><div class="pick-lbl"><span class="lang-en">Step 2</span><span class="lang-ta">படி 2</span></div><div class="pick-val"><span class="lang-en">Understand the report</span><span class="lang-ta">அறிக்கையைப் புரிந்துகொள்ளுங்கள்</span></div></a>
+    <a class="pick" href="#step3"><div class="pick-lbl"><span class="lang-en">Step 3</span><span class="lang-ta">படி 3</span></div><div class="pick-val"><span class="lang-en">Rebuild the soil</span><span class="lang-ta">மண்ணை மீட்டெடுங்கள்</span></div></a>
+    <a class="pick" href="#step4"><div class="pick-lbl"><span class="lang-en">Step 4</span><span class="lang-ta">படி 4</span></div><div class="pick-val"><span class="lang-en">Monitor progress</span><span class="lang-ta">முன்னேற்றத்தைக் கண்காணியுங்கள்</span></div></a>
+  </div>
+
+  <!-- ================= STEP 1 ================= -->
+  <div class="step-head" id="step1"><div class="step-no">1</div><h2><span class="lang-en">Test your soil</span><span class="lang-ta">மண்ணைப் பரிசோதியுங்கள்</span></h2></div>
+
+  <div class="card">
+    <h3><span class="lang-en">Why test first?</span><span class="lang-ta">முதலில் ஏன் பரிசோதிக்க வேண்டும்?</span></h3>
+    <p>
+      <span class="lang-en">A soil test is like a medical check-up for your land. Without it, you are only guessing. Adding lime, gypsum, fertilisers or micronutrients blindly can waste money — and can even harm the soil.</span>
+      <span class="lang-ta">மண் பரிசோதனை என்பது உங்கள் நிலத்துக்கான மருத்துவப் பரிசோதனை போன்றது. அது இல்லாமல் செய்வது வெறும் ஊகம் மட்டுமே. சுண்ணாம்பு, ஜிப்சம், உரங்கள் அல்லது நுண்ணூட்டங்களைக் கண்மூடித்தனமாக இடுவது பணத்தை வீணாக்கும் — மண்ணுக்குத் தீங்கும் செய்யலாம்.</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h3><span class="lang-en">Which tests to ask for</span><span class="lang-ta">எந்தப் பரிசோதனைகளைக் கேட்க வேண்டும்</span></h3>
+    <p><span class="lang-en">Send your samples to a recognised agricultural soil testing laboratory and ask for:</span><span class="lang-ta">மாதிரிகளை அங்கீகரிக்கப்பட்ட வேளாண் மண் பரிசோதனை ஆய்வகத்துக்கு அனுப்பி, கீழ்க்கண்டவற்றைக் கேளுங்கள்:</span></p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th><span class="lang-en">Test</span><span class="lang-ta">பரிசோதனை</span></th><th><span class="lang-en">In simple terms</span><span class="lang-ta">எளிமையாகச் சொன்னால்</span></th></tr>
+        <tr><td>pH</td><td><span class="lang-en">Is the soil acidic (sour) or alkaline?</span><span class="lang-ta">மண் அமிலத் தன்மையா (புளிப்பு) அல்லது காரத் தன்மையா?</span></td></tr>
+        <tr><td>EC</td><td><span class="lang-en">How much salt is in the soil</span><span class="lang-ta">மண்ணில் எவ்வளவு உப்பு உள்ளது</span></td></tr>
+        <tr><td><span class="lang-en">Organic Carbon (OC)</span><span class="lang-ta">கரிமக் கார்பன் (OC)</span></td><td><span class="lang-en">How much organic matter — life and humus — the soil holds</span><span class="lang-ta">மண்ணில் உள்ள கரிமப் பொருள் — உயிர் மற்றும் மட்கு — அளவு</span></td></tr>
+        <tr><td>N, P, K</td><td><span class="lang-en">Nitrogen, Phosphorus, Potassium — the three main plant foods</span><span class="lang-ta">தழைச்சத்து, மணிச்சத்து, சாம்பல் சத்து — பயிரின் மூன்று முதன்மை உணவுகள்</span></td></tr>
+        <tr><td>Ca, Mg, S</td><td><span class="lang-en">Calcium, Magnesium, Sulphur — secondary nutrients needed in moderate amounts</span><span class="lang-ta">சுண்ணாம்புச் சத்து, மெக்னீசியம், கந்தகம் — மிதமான அளவில் தேவைப்படும் இரண்டாம் நிலைச் சத்துக்கள்</span></td></tr>
+        <tr><td>Zn, Fe, Mn, Cu, B</td><td><span class="lang-en">Zinc, Iron, Manganese, Copper, Boron — micronutrients needed in tiny amounts</span><span class="lang-ta">துத்தநாகம், இரும்பு, மாங்கனீசு, தாமிரம், போரான் — மிகச் சிறிய அளவில் தேவைப்படும் நுண்ணூட்டச் சத்துக்கள்</span></td></tr>
+      </table>
+    </div>
+    <div class="note">
+      <span class="lang-en"><b>Also useful if available:</b> soil texture (sand, silt, clay), CEC (how well the soil holds nutrients), soil compaction, water infiltration (how fast water soaks in) and irrigation water quality.</span>
+      <span class="lang-ta"><b>வசதி இருந்தால் இவையும் பயனுள்ளவை:</b> மண் அமைப்பு (மணல், வண்டல், களிமண்), CEC (மண் சத்துக்களைத் தக்கவைக்கும் திறன்), மண் இறுக்கம், நீர் உட்புகும் வேகம், பாசன நீரின் தரம்.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="lang-en">How to collect soil samples</span><span class="lang-ta">மண் மாதிரி சேகரிப்பது எப்படி</span></h3>
+    <ol>
+      <li><span class="lang-en"><b>Divide the farm into sections.</b> If parts of the land look different or have been managed differently, sample them separately.</span><span class="lang-ta"><b>பண்ணையைப் பகுதிகளாகப் பிரியுங்கள்.</b> நிலத்தின் சில பகுதிகள் வேறுபட்டுத் தெரிந்தாலோ வேறு முறையில் பராமரிக்கப்பட்டிருந்தாலோ, தனித்தனியாக மாதிரி எடுங்கள்.</span></li>
+      <li><span class="lang-en"><b>Choose 5–10 spots</b> spread across each section, walking in a zig-zag.</span><span class="lang-ta">ஒவ்வொரு பகுதியிலும் வளைந்து வளைந்து நடந்து, பரவலாக <b>5–10 இடங்களைத்</b> தேர்ந்தெடுங்கள்.</span></li>
+      <li><span class="lang-en"><b>Clear the surface</b> of leaves, grass and debris.</span><span class="lang-ta">மேற்பரப்பில் உள்ள இலை, புல், குப்பைகளை <b>அகற்றுங்கள்</b>.</span></li>
+      <li><span class="lang-en"><b>Dig a V-shaped pit 15 cm deep</b> (about 6 inches) and take a thin slice of soil from top to bottom.</span><span class="lang-ta"><b>15 செ.மீ. (சுமார் 6 அங்குலம்) ஆழத்துக்கு 'V' வடிவக் குழி</b> தோண்டி, மேலிருந்து கீழ் வரை மெல்லிய மண் அடுக்கை எடுங்கள்.</span></li>
+      <li><span class="lang-en"><b>Mix all the soil from one section</b> in a clean bucket.</span><span class="lang-ta"><b>ஒரு பகுதியின் அனைத்து மண்ணையும்</b> சுத்தமான வாளியில் நன்கு கலக்குங்கள்.</span></li>
+      <li><span class="lang-en"><b>Take about 500 g</b> of the mixed soil, put it in a clean bag, label it with the section name and send it to the lab.</span><span class="lang-ta">கலந்த மண்ணில் <b>சுமார் 500 கிராம்</b> எடுத்து, சுத்தமான பையில் இட்டு, பகுதியின் பெயரை எழுதி ஆய்வகத்துக்கு அனுப்புங்கள்.</span></li>
+    </ol>
+    <div class="note">
+      <span class="lang-en"><b>Tip:</b> Sample before sowing or after harvest. Do not sample right after adding manure or fertiliser — the results will be misleading.</span>
+      <span class="lang-ta"><b>குறிப்பு:</b> விதைப்புக்கு முன் அல்லது அறுவடைக்குப் பின் மாதிரி எடுங்கள். எரு அல்லது உரம் இட்ட உடனே மாதிரி எடுக்க வேண்டாம் — முடிவுகள் தவறாக இருக்கும்.</span>
+    </div>
+  </div>
+
+  <div class="media-slot" data-slot="sampling"></div>
+  <div class="media-slot" data-slot="sampling-pattern"></div>
+
+  <!-- ================= STEP 2 ================= -->
+  <div class="step-head" id="step2"><div class="step-no">2</div><h2><span class="lang-en">Understand your soil report</span><span class="lang-ta">மண் பரிசோதனை அறிக்கையைப் புரிந்துகொள்ளுங்கள்</span></h2></div>
+
+  <div class="media-slot" data-slot="soil-report"></div>
+
+  <div class="card">
+    <h3><span class="lang-en">Units you will see</span><span class="lang-ta">அறிக்கையில் வரும் அலகுகள்</span></h3>
     <ul>
-      <li><span class="lang-en">Soil Health Card and what to test (pH, EC, OC, NPK, micronutrients)</span><span class="lang-ta">மண் வள அட்டை & பரிசோதிக்க வேண்டியவை (pH, EC, OC, NPK, நுண்ணூட்டம்)</span></li>
-      <li><span class="lang-en">Raising organic carbon with FYM, compost and green manure</span><span class="lang-ta">தொழு உரம், மட்கு உரம், பசுந்தாள் உரம் மூலம் கரிமக் கரிமம் உயர்த்தல்</span></li>
-      <li><span class="lang-en">Bringing back earthworms and soil microbes</span><span class="lang-ta">மண்புழு & மண் நுண்ணுயிர்களை மீட்டல்</span></li>
-      <li><span class="lang-en">Correcting salinity or acidity</span><span class="lang-ta">உவர் / அமிலத் தன்மை சரிசெய்தல்</span></li>
+      <li><span class="lang-en"><b>%</b> — percentage</span><span class="lang-ta"><b>%</b> — சதவீதம்</span></li>
+      <li><span class="lang-en"><b>kg/ha</b> — kilograms per hectare (1 hectare ≈ 2.5 acres)</span><span class="lang-ta"><b>kg/ha</b> — ஹெக்டேருக்கு கிலோ (1 ஹெக்டேர் ≈ 2.5 ஏக்கர்)</span></li>
+      <li><span class="lang-en"><b>mg/kg</b> — the same as <b>ppm</b> (parts per million)</span><span class="lang-ta"><b>mg/kg</b> — <b>ppm</b> (பத்து லட்சத்தில் ஒரு பங்கு) என்பதற்குச் சமம்</span></li>
+      <li><span class="lang-en"><b>dS/m</b> — the unit used for salt (EC)</span><span class="lang-ta"><b>dS/m</b> — உப்புத் தன்மையை (EC) அளக்கும் அலகு</span></li>
     </ul>
+  </div>
+
+  <!-- A. pH -->
+  <div class="section-title"><span class="lang-en">A. Soil pH — acidic or alkaline?</span><span class="lang-ta">A. மண் pH — அமிலமா, காரமா?</span></div>
+  <div class="media-slot" data-slot="ph-scale"></div>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>pH</th><th><span class="lang-en">Condition</span><span class="lang-ta">நிலை</span></th><th><span class="lang-en">What to do</span><span class="lang-ta">செய்ய வேண்டியது</span></th></tr>
+        <tr><td>&lt; 4.5</td><td><span class="lang-en">Extremely acidic</span><span class="lang-ta">மிகக் கடும் அமிலம்</span></td><td><span class="lang-en">Apply lime as the lab advises; check for aluminium toxicity</span><span class="lang-ta">ஆய்வகப் பரிந்துரைப்படி சுண்ணாம்பு இடவும்; அலுமினிய நச்சுத்தன்மையைச் சோதிக்கவும்</span></td></tr>
+        <tr><td>4.5 – 5.5</td><td><span class="lang-en">Strongly acidic</span><span class="lang-ta">கடும் அமிலம்</span></td><td><span class="lang-en">Apply lime if recommended; add organic matter</span><span class="lang-ta">பரிந்துரைத்தால் சுண்ணாம்பு இடவும்; கரிமப் பொருள் சேர்க்கவும்</span></td></tr>
+        <tr><td>5.5 – 6.0</td><td><span class="lang-en">Moderately acidic</span><span class="lang-ta">மிதமான அமிலம்</span></td><td><span class="lang-en">Monitor; lime only if the crop needs it</span><span class="lang-ta">கண்காணிக்கவும்; பயிருக்குத் தேவைப்பட்டால் மட்டும் சுண்ணாம்பு</span></td></tr>
+        <tr class="ideal"><td>6.0 – 7.0</td><td><span class="lang-en"><b>Ideal for most crops</b></span><span class="lang-ta"><b>பெரும்பாலான பயிர்களுக்குச் சிறந்தது</b></span></td><td><span class="lang-en">Maintain organic matter and soil cover</span><span class="lang-ta">கரிமப் பொருளையும் மண் மூடாக்கையும் தொடரவும்</span></td></tr>
+        <tr><td>7.0 – 7.5</td><td><span class="lang-en">Slightly alkaline</span><span class="lang-ta">லேசான காரம்</span></td><td><span class="lang-en">Watch for micronutrient shortages; add organic matter</span><span class="lang-ta">நுண்ணூட்டக் குறைபாட்டைக் கவனிக்கவும்; கரிமப் பொருள் சேர்க்கவும்</span></td></tr>
+        <tr><td>7.5 – 8.5</td><td><span class="lang-en">Moderately alkaline</span><span class="lang-ta">மிதமான காரம்</span></td><td><span class="lang-en">Check irrigation water quality; fix confirmed deficiencies</span><span class="lang-ta">பாசன நீரின் தரத்தைச் சோதிக்கவும்; உறுதியான குறைபாடுகளைச் சரிசெய்யவும்</span></td></tr>
+        <tr><td>&gt; 8.5</td><td><span class="lang-en">Strongly alkaline</span><span class="lang-ta">கடும் காரம்</span></td><td><span class="lang-en">Test for sodium (sodicity); get expert advice</span><span class="lang-ta">சோடியம் (களர் தன்மை) சோதிக்கவும்; நிபுணர் ஆலோசனை பெறவும்</span></td></tr>
+      </table>
+    </div>
+    <div class="note">
+      <span class="lang-en"><b>How to correct:</b> <b>Acidic soil</b> — agricultural lime, or dolomite if magnesium is also low. <b>Alkaline soil</b> — organic matter, suitable crops and targeted micronutrient correction. <b>Sodic soil</b> (high sodium) — gypsum may help, but only after sodicity is confirmed and the dose is calculated.</span>
+      <span class="lang-ta"><b>சரிசெய்யும் முறை:</b> <b>அமில மண்</b> — வேளாண் சுண்ணாம்பு; மெக்னீசியமும் குறைவாக இருந்தால் டோலமைட். <b>கார மண்</b> — கரிமப் பொருள், ஏற்ற பயிர்கள், குறிப்பிட்ட நுண்ணூட்டத் திருத்தம். <b>களர் மண்</b> (அதிக சோடியம்) — ஜிப்சம் உதவலாம்; ஆனால் களர் தன்மை உறுதியாகி அளவு கணக்கிட்ட பிறகே இடவும்.</span>
+    </div>
+  </div>
+
+  <!-- B. EC -->
+  <div class="section-title"><span class="lang-en">B. EC — how salty is the soil?</span><span class="lang-ta">B. EC — மண்ணில் உப்பு எவ்வளவு?</span></div>
+  <div class="card">
+    <p><span class="lang-en">Too much salt makes it hard for roots to take up water.</span><span class="lang-ta">உப்பு அதிகமானால் வேர்கள் நீரை உறிஞ்சுவது கடினமாகும்.</span></p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>EC (dS/m)</th><th><span class="lang-en">Meaning</span><span class="lang-ta">பொருள்</span></th><th><span class="lang-en">What to do</span><span class="lang-ta">செய்ய வேண்டியது</span></th></tr>
+        <tr class="ideal"><td>&lt; 2</td><td><span class="lang-en">Normal — no salt problem</span><span class="lang-ta">இயல்பு — உப்புப் பிரச்சனை இல்லை</span></td><td><span class="lang-en">Continue current water management</span><span class="lang-ta">தற்போதைய நீர் மேலாண்மையைத் தொடரவும்</span></td></tr>
+        <tr><td>2 – 4</td><td><span class="lang-en">Slightly salty</span><span class="lang-ta">லேசான உவர்</span></td><td><span class="lang-en">Watch sensitive crops and irrigation water</span><span class="lang-ta">உப்பைத் தாங்காத பயிர்களையும் பாசன நீரையும் கவனிக்கவும்</span></td></tr>
+        <tr><td>4 – 8</td><td><span class="lang-en">Moderately salty</span><span class="lang-ta">மிதமான உவர்</span></td><td><span class="lang-en">Improve drainage; flush salts with good water</span><span class="lang-ta">வடிகாலை மேம்படுத்தவும்; நல்ல நீரால் உப்பை அலசி வெளியேற்றவும்</span></td></tr>
+        <tr><td>8 – 16</td><td><span class="lang-en">Highly salty</span><span class="lang-ta">அதிக உவர்</span></td><td><span class="lang-en">Grow salt-tolerant crops; manage water carefully</span><span class="lang-ta">உப்பைத் தாங்கும் பயிர்கள்; கவனமான நீர் மேலாண்மை</span></td></tr>
+        <tr><td>&gt; 16</td><td><span class="lang-en">Very highly salty</span><span class="lang-ta">மிக அதிக உவர்</span></td><td><span class="lang-en">Needs a detailed reclamation plan</span><span class="lang-ta">விரிவான சீரமைப்புத் திட்டம் தேவை</span></td></tr>
+      </table>
+    </div>
+    <div class="warn">
+      <span class="lang-en">These ranges are for the "saturated paste" (ECe) method. If your lab used a 1:2 or 1:5 soil-to-water method, these numbers do not apply directly — ask the lab.</span>
+      <span class="lang-ta">இந்த அளவுகள் "நிறைவுற்ற களிம்பு" (ECe) முறைக்கானவை. உங்கள் ஆய்வகம் 1:2 அல்லது 1:5 மண்–நீர் முறையைப் பயன்படுத்தியிருந்தால், இந்த எண்கள் நேரடியாகப் பொருந்தாது — ஆய்வகத்திடம் கேளுங்கள்.</span>
+    </div>
+  </div>
+  <div class="media-slot" data-slot="salty-soil"></div>
+
+  <!-- C. OC -->
+  <div class="section-title"><span class="lang-en">C. Organic carbon — how alive is the soil?</span><span class="lang-ta">C. கரிமக் கார்பன் — மண் எவ்வளவு உயிர்ப்புடன் உள்ளது?</span></div>
+  <div class="card">
+    <p><span class="lang-en">This is <b>the most important number for soil health</b>. It reflects humus, microbial life and the soil's ability to hold water and nutrients.</span><span class="lang-ta">இதுவே <b>மண் வளத்துக்கான மிக முக்கியமான எண்</b>. மட்கு, நுண்ணுயிர் வாழ்வு, நீர் மற்றும் சத்துக்களைத் தக்கவைக்கும் திறன் ஆகியவற்றை இது காட்டுகிறது.</span></p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>OC</th><th><span class="lang-en">Meaning</span><span class="lang-ta">பொருள்</span></th><th><span class="lang-en">What to do</span><span class="lang-ta">செய்ய வேண்டியது</span></th></tr>
+        <tr><td>&lt; 0.5%</td><td><span class="lang-en">Very low</span><span class="lang-ta">மிகக் குறைவு</span></td><td><span class="lang-en">Compost, cover crops, green manure and mulch</span><span class="lang-ta">மட்கு உரம், மூடு பயிர், பசுந்தாள் உரம், மூடாக்கு</span></td></tr>
+        <tr><td>0.5 – 0.75%</td><td><span class="lang-en">Low</span><span class="lang-ta">குறைவு</span></td><td><span class="lang-en">Add more biomass and crop residues</span><span class="lang-ta">அதிக தாவரக் கழிவுகளையும் பயிர் எச்சங்களையும் சேர்க்கவும்</span></td></tr>
+        <tr><td>0.75 – 1.0%</td><td><span class="lang-en">Moderate</span><span class="lang-ta">மிதமானது</span></td><td><span class="lang-en">Continue cover cropping and organic inputs</span><span class="lang-ta">மூடு பயிரையும் கரிம இடுபொருட்களையும் தொடரவும்</span></td></tr>
+        <tr class="ideal"><td>1.0 – 1.5%</td><td><span class="lang-en">Good</span><span class="lang-ta">நல்லது</span></td><td><span class="lang-en">Maintain organic inputs and living roots</span><span class="lang-ta">கரிம இடுபொருட்களையும் உயிருள்ள வேர்களையும் பராமரிக்கவும்</span></td></tr>
+        <tr class="ideal"><td>1.5 – 2.0%</td><td><span class="lang-en">Very good</span><span class="lang-ta">மிக நல்லது</span></td><td><span class="lang-en">Keep the soil covered; disturb it as little as possible</span><span class="lang-ta">மண்ணை மூடி வைக்கவும்; முடிந்தவரை குறைவாகக் கிளறவும்</span></td></tr>
+        <tr class="ideal"><td>&gt; 2.0%</td><td><span class="lang-en">Excellent</span><span class="lang-ta">மிகச் சிறப்பு</span></td><td><span class="lang-en">Protect it and keep monitoring</span><span class="lang-ta">பாதுகாத்து, தொடர்ந்து கண்காணிக்கவும்</span></td></tr>
+      </table>
+    </div>
+    <div class="note">
+      <span class="lang-en">These are broad working ranges. Sandy soils naturally hold less carbon; clay soils naturally hold more.</span>
+      <span class="lang-ta">இவை பொதுவான நடைமுறை அளவுகள். மணல் மண்ணில் இயற்கையாகவே கார்பன் குறைவு; களிமண்ணில் அதிகம்.</span>
+    </div>
+  </div>
+  <div class="media-slot" data-slot="organic-carbon"></div>
+
+  <!-- D. NPK -->
+  <div class="section-title"><span class="lang-en">D. Nitrogen, Phosphorus, Potassium (NPK)</span><span class="lang-ta">D. தழைச்சத்து, மணிச்சத்து, சாம்பல் சத்து (NPK)</span></div>
+  <div class="card">
+    <p><span class="lang-en">The main plant foods. These ranges (kg/ha, available nutrient) are commonly used in Indian soil testing. Results depend on the lab's method — confirm with your lab.</span><span class="lang-ta">பயிரின் முதன்மை உணவுகள். இந்த அளவுகள் (kg/ha, கிடைக்கும் சத்து) இந்திய மண் பரிசோதனையில் பொதுவாகப் பயன்படுபவை. முடிவுகள் ஆய்வக முறையைப் பொறுத்தது — உங்கள் ஆய்வகத்திடம் உறுதிசெய்யுங்கள்.</span></p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th><span class="lang-en">Nutrient</span><span class="lang-ta">சத்து</span></th><th><span class="lang-en">Low</span><span class="lang-ta">குறைவு</span></th><th><span class="lang-en">Medium</span><span class="lang-ta">நடுத்தரம்</span></th><th><span class="lang-en">High</span><span class="lang-ta">அதிகம்</span></th></tr>
+        <tr><td><span class="lang-en">Nitrogen (N)</span><span class="lang-ta">தழைச்சத்து (N)</span></td><td>&lt; 280</td><td>280 – 560</td><td>&gt; 560</td></tr>
+        <tr><td><span class="lang-en">Phosphorus (P)</span><span class="lang-ta">மணிச்சத்து (P)</span></td><td>&lt; 22</td><td>22 – 56</td><td>&gt; 56</td></tr>
+        <tr><td><span class="lang-en">Potassium (K)</span><span class="lang-ta">சாம்பல் சத்து (K)</span></td><td>&lt; 135</td><td>135 – 335</td><td>&gt; 335</td></tr>
+      </table>
+    </div>
+    <ul style="margin-top:0.9rem">
+      <li><span class="lang-en"><b>Low:</b> for nitrogen, grow legumes and add compost. For P and K, add a suitable natural source based on what the crop needs.</span><span class="lang-ta"><b>குறைவு:</b> தழைச்சத்துக்கு பயறு வகைப் பயிர்கள் வளர்த்து மட்கு உரம் இடவும். மணி, சாம்பல் சத்துக்கு பயிர்த் தேவைக்கேற்ப பொருத்தமான இயற்கை மூலத்தைச் சேர்க்கவும்.</span></li>
+      <li><span class="lang-en"><b>Medium:</b> maintain the balance and adjust to the crop.</span><span class="lang-ta"><b>நடுத்தரம்:</b> சமநிலையைப் பராமரித்து, பயிருக்கேற்ப மாற்றவும்.</span></li>
+      <li><span class="lang-en"><b>High:</b> stop adding it. For high potassium, also check the calcium and magnesium balance.</span><span class="lang-ta"><b>அதிகம்:</b> மேலும் சேர்க்க வேண்டாம். சாம்பல் சத்து அதிகமெனில் சுண்ணாம்பு, மெக்னீசியம் சமநிலையையும் சோதிக்கவும்.</span></li>
+    </ul>
+  </div>
+
+  <!-- E. Secondary -->
+  <div class="section-title"><span class="lang-en">E. Secondary nutrients (mg/kg)</span><span class="lang-ta">E. இரண்டாம் நிலைச் சத்துக்கள் (mg/kg)</span></div>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th><span class="lang-en">Nutrient</span><span class="lang-ta">சத்து</span></th><th><span class="lang-en">Low</span><span class="lang-ta">குறைவு</span></th><th><span class="lang-en">Adequate</span><span class="lang-ta">போதுமானது</span></th><th><span class="lang-en">If low</span><span class="lang-ta">குறைவெனில்</span></th></tr>
+        <tr><td><span class="lang-en">Calcium (Ca)</span><span class="lang-ta">சுண்ணாம்புச் சத்து (Ca)</span></td><td>&lt; 500</td><td>500 – 2,000+</td><td><span class="lang-en">Check pH; lime if the soil is acidic</span><span class="lang-ta">pH சோதிக்கவும்; அமில மண்ணெனில் சுண்ணாம்பு</span></td></tr>
+        <tr><td><span class="lang-en">Magnesium (Mg)</span><span class="lang-ta">மெக்னீசியம் (Mg)</span></td><td>&lt; 50</td><td>50 – 120+</td><td><span class="lang-en">Dolomite for acidic soil, or another Mg source</span><span class="lang-ta">அமில மண்ணுக்கு டோலமைட், அல்லது வேறு Mg மூலம்</span></td></tr>
+        <tr><td><span class="lang-en">Sulphur (S)</span><span class="lang-ta">கந்தகம் (S)</span></td><td>&lt; 10</td><td>10 – 20+</td><td><span class="lang-en">Suitable sulphur source based on the crop</span><span class="lang-ta">பயிருக்கேற்ற கந்தக மூலம்</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- F. Micronutrients -->
+  <div class="section-title"><span class="lang-en">F. Micronutrients (mg/kg)</span><span class="lang-ta">F. நுண்ணூட்டச் சத்துக்கள் (mg/kg)</span></div>
+  <div class="card">
+    <p><span class="lang-en">Plants need only tiny amounts, but a shortage can still limit growth.</span><span class="lang-ta">பயிர்களுக்கு மிகச் சிறிய அளவே தேவை; ஆனால் குறைபாடு வளர்ச்சியைத் தடுக்கும்.</span></p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th><span class="lang-en">Nutrient</span><span class="lang-ta">சத்து</span></th><th><span class="lang-en">Deficient below</span><span class="lang-ta">இதற்குக் கீழ் குறைபாடு</span></th><th><span class="lang-en">If low</span><span class="lang-ta">குறைவெனில்</span></th></tr>
+        <tr><td><span class="lang-en">Zinc (Zn)</span><span class="lang-ta">துத்தநாகம் (Zn)</span></td><td>0.6</td><td><span class="lang-en">Suitable zinc source</span><span class="lang-ta">பொருத்தமான துத்தநாக மூலம்</span></td></tr>
+        <tr><td><span class="lang-en">Iron (Fe)</span><span class="lang-ta">இரும்பு (Fe)</span></td><td>4.5</td><td><span class="lang-en">Check pH first, then a suitable iron source</span><span class="lang-ta">முதலில் pH சோதித்து, பின் பொருத்தமான இரும்பு மூலம்</span></td></tr>
+        <tr><td><span class="lang-en">Manganese (Mn)</span><span class="lang-ta">மாங்கனீசு (Mn)</span></td><td>2.0</td><td><span class="lang-en">Check pH; suitable manganese source</span><span class="lang-ta">pH சோதிக்கவும்; பொருத்தமான மாங்கனீசு மூலம்</span></td></tr>
+        <tr><td><span class="lang-en">Copper (Cu)</span><span class="lang-ta">தாமிரம் (Cu)</span></td><td>0.2</td><td><span class="lang-en">Suitable copper source</span><span class="lang-ta">பொருத்தமான தாமிர மூலம்</span></td></tr>
+        <tr><td><span class="lang-en">Boron (B)</span><span class="lang-ta">போரான் (B)</span></td><td>0.5</td><td><span class="lang-en">Carefully calculated dose only</span><span class="lang-ta">கவனமாகக் கணக்கிட்ட அளவு மட்டுமே</span></td></tr>
+      </table>
+    </div>
+    <div class="warn">
+      <span class="lang-en"><b>⚠ Boron warning:</b> the gap between too little and too much boron is very small. Never apply it without a test result.</span>
+      <span class="lang-ta"><b>⚠ போரான் எச்சரிக்கை:</b> போரான் குறைவுக்கும் அதிகத்துக்கும் இடையிலான இடைவெளி மிகச் சிறியது. பரிசோதனை முடிவு இல்லாமல் ஒருபோதும் இட வேண்டாம்.</span>
+    </div>
+    <div class="note">
+      <span class="lang-en"><b>If any nutrient is high:</b> stop adding it and check for toxicity or imbalance.</span>
+      <span class="lang-ta"><b>எந்தச் சத்தாவது அதிகமெனில்:</b> அதைச் சேர்ப்பதை நிறுத்தி, நச்சுத்தன்மை அல்லது சமநிலையின்மையைச் சோதிக்கவும்.</span>
+    </div>
+  </div>
+
+  <!-- ================= STEP 3 ================= -->
+  <div class="step-head" id="step3"><div class="step-no">3</div><h2><span class="lang-en">Rebuild the soil</span><span class="lang-ta">மண்ணை மீட்டெடுங்கள்</span></h2></div>
+
+  <div class="card">
+    <h3><span class="lang-en">The seven principles of healthy soil</span><span class="lang-ta">ஆரோக்கியமான மண்ணின் ஏழு கொள்கைகள்</span></h3>
+    <ol>
+      <li><span class="lang-en"><b>Feed the soil</b> — add compost and crop residues.</span><span class="lang-ta"><b>மண்ணுக்கு உணவளியுங்கள்</b> — மட்கு உரம், பயிர் எச்சங்களைச் சேர்க்கவும்.</span></li>
+      <li><span class="lang-en"><b>Grow diversity</b> — mixed cover crops and nitrogen-fixing legumes.</span><span class="lang-ta"><b>பன்முகத்தன்மை வளர்க்கவும்</b> — கலப்பு மூடு பயிர்களும் தழைச்சத்தை நிலைநிறுத்தும் பயறு வகைகளும்.</span></li>
+      <li><span class="lang-en"><b>Never leave soil bare</b> — keep it covered with plants or mulch.</span><span class="lang-ta"><b>மண்ணை வெறுமையாக விடாதீர்கள்</b> — பயிர் அல்லது மூடாக்கால் மூடி வைக்கவும்.</span></li>
+      <li><span class="lang-en"><b>Support soil life</b> — encourage earthworms and beneficial microbes.</span><span class="lang-ta"><b>மண் உயிர்களைப் பேணுங்கள்</b> — மண்புழுக்களையும் நன்மை செய்யும் நுண்ணுயிர்களையும் ஊக்குவிக்கவும்.</span></li>
+      <li><span class="lang-en"><b>Protect the roots</b> — plough only when needed.</span><span class="lang-ta"><b>வேர்களைக் காத்திடுங்கள்</b> — தேவைப்படும்போது மட்டும் உழவும்.</span></li>
+      <li><span class="lang-en"><b>Manage water well</b> — prevent erosion and waterlogging.</span><span class="lang-ta"><b>நீரைச் சரியாக நிர்வகியுங்கள்</b> — மண் அரிப்பையும் நீர் தேங்குவதையும் தடுக்கவும்.</span></li>
+      <li><span class="lang-en"><b>Test and track</b> — measure real improvement over time.</span><span class="lang-ta"><b>பரிசோதித்துக் கண்காணியுங்கள்</b> — காலப்போக்கில் உண்மையான முன்னேற்றத்தை அளவிடவும்.</span></li>
+    </ol>
+    <p style="margin-top:0.8rem"><span class="lang-en">The most effective natural method that puts principles 1–4 into practice is <b>multi-grain sowing</b>.</span><span class="lang-ta">1 முதல் 4 வரையிலான கொள்கைகளை நடைமுறைப்படுத்தும் மிகச் சிறந்த இயற்கை முறை <b>பல தானிய விதைப்பு</b>.</span></p>
+  </div>
+
+  <!-- Multi-grain sowing -->
+  <div class="section-title"><span class="lang-en">Multi-grain sowing (Pala Thaniya Vithaippu)</span><span class="lang-ta">பல தானிய விதைப்பு</span></div>
+  <div class="card">
+    <p>
+      <span class="lang-en">Popularised by Nammalvar, this method means sowing a mix of about <b>20 different seeds</b> together, letting them grow, and ploughing them back into the soil as green manure. Each seed group does a different job underground, so together they restore the soil faster than any single crop.</span>
+      <span class="lang-ta">நம்மாழ்வார் பிரபலப்படுத்திய இந்த முறையில், சுமார் <b>20 வகை விதைகளை</b> ஒன்றாகக் கலந்து விதைத்து, வளரவிட்டு, பசுந்தாள் உரமாக மண்ணில் மடக்கி உழுகிறோம். ஒவ்வொரு விதைக் குழுவும் மண்ணுக்குள் ஒவ்வொரு வேலையைச் செய்வதால், எந்த ஒற்றைப் பயிரையும் விட வேகமாக மண்ணை மீட்டெடுக்கின்றன.</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h3><span class="lang-en">The seed mix — 5 groups × 4 varieties</span><span class="lang-ta">விதைக் கலவை — 5 குழுக்கள் × 4 வகைகள்</span></h3>
+    <p><span class="lang-en">Quantity: about <b>20 kg per acre</b> (up to 25 kg on very poor land).</span><span class="lang-ta">அளவு: <b>ஏக்கருக்கு சுமார் 20 கிலோ</b> (மிக வளமற்ற நிலத்தில் 25 கிலோ வரை).</span></p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th><span class="lang-en">Group</span><span class="lang-ta">குழு</span></th><th><span class="lang-en">What it does</span><span class="lang-ta">செய்யும் பணி</span></th><th><span class="lang-en">Seed options (choose 4)</span><span class="lang-ta">விதைத் தேர்வுகள் (4 தேர்ந்தெடுக்கவும்)</span></th><th><span class="lang-en">Per acre</span><span class="lang-ta">ஏக்கருக்கு</span></th></tr>
+        <tr><td><span class="lang-en">1. Green manure</span><span class="lang-ta">1. பசுந்தாள் பயிர்</span></td><td><span class="lang-en">Heavy biomass, adds nitrogen, suppresses weeds</span><span class="lang-ta">அதிக தழை, தழைச்சத்து சேர்க்கும், களைகளை அடக்கும்</span></td><td><span class="lang-en">Sunn hemp, daincha (thakkaipoondu), sesbania, indigo (avuri), horse gram</span><span class="lang-ta">சணப்பு, தக்கைப்பூண்டு, செஸ்பேனியா, அவுரி, கொள்ளு</span></td><td>~4 kg</td></tr>
+        <tr><td><span class="lang-en">2. Millets &amp; cereals</span><span class="lang-ta">2. சிறுதானியங்கள்</span></td><td><span class="lang-en">Fine fibrous roots loosen soil and build carbon</span><span class="lang-ta">நுண்ணிய சல்லி வேர்கள் மண்ணைத் தளர்த்தி கார்பனைக் கூட்டும்</span></td><td><span class="lang-en">Sorghum, pearl millet, finger millet, little millet, kodo millet, barnyard millet</span><span class="lang-ta">சோளம், கம்பு, கேழ்வரகு, சாமை, வரகு, குதிரைவாலி</span></td><td>~4 kg</td></tr>
+        <tr><td><span class="lang-en">3. Pulses &amp; legumes</span><span class="lang-ta">3. பயறு வகைகள்</span></td><td><span class="lang-en">Fix nitrogen from the air; break down quickly</span><span class="lang-ta">காற்றிலுள்ள தழைச்சத்தை நிலைநிறுத்தும்; விரைவில் மட்கும்</span></td><td><span class="lang-en">Black gram, green gram, cowpea, red gram, field bean, chickpea</span><span class="lang-ta">உளுந்து, பாசிப்பயறு, தட்டைப்பயறு, துவரை, மொச்சை, கொண்டைக்கடலை</span></td><td>~4 kg</td></tr>
+        <tr><td><span class="lang-en">4. Oilseeds</span><span class="lang-ta">4. எண்ணெய் வித்துகள்</span></td><td><span class="lang-en">Deep taproots break hard layers and bring up minerals</span><span class="lang-ta">ஆழமான ஆணிவேர்கள் கடின அடுக்குகளை உடைத்து தாதுக்களை மேலே கொண்டுவரும்</span></td><td><span class="lang-en">Groundnut, sesame, castor, soybean, sunflower</span><span class="lang-ta">நிலக்கடலை, எள், ஆமணக்கு, சோயா, சூரியகாந்தி</span></td><td>~4–5 kg</td></tr>
+        <tr><td><span class="lang-en">5. Spices &amp; aromatics</span><span class="lang-ta">5. மசாலா / வாசனைப் பயிர்கள்</span></td><td><span class="lang-en">Repel soil pests and attract helpful insects</span><span class="lang-ta">மண் பூச்சிகளை விரட்டி, நன்மை செய்யும் பூச்சிகளை ஈர்க்கும்</span></td><td><span class="lang-en">Mustard, coriander, fenugreek, fennel, cumin</span><span class="lang-ta">கடுகு, கொத்தமல்லி, வெந்தயம், சோம்பு, சீரகம்</span></td><td>~2 kg</td></tr>
+      </table>
+    </div>
+    <div class="note">
+      <span class="lang-en">Use what is available locally — the key is to include <b>all five groups</b>.</span>
+      <span class="lang-ta">உள்ளூரில் கிடைப்பதைப் பயன்படுத்துங்கள் — <b>ஐந்து குழுக்களும்</b> இடம்பெறுவதே முக்கியம்.</span>
+    </div>
+  </div>
+  <div class="media-slot" data-slot="seed-mix"></div>
+
+  <div class="card">
+    <h3><span class="lang-en">How to do it</span><span class="lang-ta">செய்முறை</span></h3>
+    <ol>
+      <li><span class="lang-en"><b>Prepare the land.</b> Plough lightly once or twice and make sure the soil is moist.</span><span class="lang-ta"><b>நிலத்தைத் தயார் செய்யுங்கள்.</b> ஓரிரு முறை லேசாக உழுது, மண்ணில் ஈரம் இருப்பதை உறுதிசெய்யுங்கள்.</span></li>
+      <li><span class="lang-en"><b>Mix and broadcast.</b> Mix all seeds well and scatter them evenly by hand — ideally at the start of the rains or after a light irrigation. Scatter very small seeds such as mustard separately for an even spread.</span><span class="lang-ta"><b>கலந்து தெளியுங்கள்.</b> எல்லா விதைகளையும் நன்கு கலந்து கையால் சீராகத் தெளியுங்கள் — மழைத் தொடக்கத்தில் அல்லது லேசான பாசனத்துக்குப் பின் சிறந்தது. கடுகு போன்ற மிகச் சிறிய விதைகளைச் சீராகப் பரவத் தனியாகத் தெளியுங்கள்.</span></li>
+      <li><span class="lang-en"><b>Grow until flowering.</b> Let the crop grow for <b>45–60 days</b>.</span><span class="lang-ta"><b>பூக்கும் வரை வளரவிடுங்கள்.</b> பயிரை <b>45–60 நாட்கள்</b> வளரவிடுங்கள்.</span></li>
+      <li><span class="lang-en"><b>Cut and plough in.</b> When the plants <b>begin to flower</b>, cut or roll them and plough them into the soil — before any seeds form.</span><span class="lang-ta"><b>வெட்டி மடக்கி உழுங்கள்.</b> செடிகள் <b>பூக்கத் தொடங்கும்போது</b>, விதை உருவாகும் முன், வெட்டி அல்லது சாய்த்து மண்ணில் மடக்கி உழுங்கள்.</span></li>
+      <li><span class="lang-en"><b>Let it decompose.</b> Wait <b>10–20 days</b>, keeping the soil moist, before planting your main crop.</span><span class="lang-ta"><b>மட்கவிடுங்கள்.</b> மண்ணை ஈரமாக வைத்து, <b>10–20 நாட்கள்</b> காத்திருந்து பின் முக்கியப் பயிரை நடவு செய்யுங்கள்.</span></li>
+    </ol>
+  </div>
+  <div class="media-slot" data-slot="green-manure"></div>
+
+  <div class="card">
+    <h3><span class="lang-en">For heavily chemical-damaged land: the three-course method</span><span class="lang-ta">கடுமையாக ரசாயனத்தால் பாதிக்கப்பட்ட நிலத்துக்கு: மூன்று சுற்று முறை</span></h3>
+    <p><span class="lang-en">If your soil test shows very low organic carbon, or the land has had years of heavy chemical use, repeat the multi-grain sowing <b>three times in a row</b>, letting each crop grow longer than the last:</span><span class="lang-ta">மண் பரிசோதனையில் கரிமக் கார்பன் மிகக் குறைவாக இருந்தாலோ, பல ஆண்டுகள் அதிக ரசாயனம் பயன்படுத்தப்பட்டிருந்தாலோ, பல தானிய விதைப்பை <b>தொடர்ந்து மூன்று முறை</b> செய்யுங்கள் — ஒவ்வொரு முறையும் முன்பை விட நீண்ட நாள் வளரவிடுங்கள்:</span></p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th><span class="lang-en">Course</span><span class="lang-ta">சுற்று</span></th><th><span class="lang-en">Grow for</span><span class="lang-ta">வளர்க்கும் காலம்</span></th><th><span class="lang-en">Then</span><span class="lang-ta">பின்னர்</span></th></tr>
+        <tr><td><span class="lang-en">1st</span><span class="lang-ta">முதல்</span></td><td><span class="lang-en">19 days</span><span class="lang-ta">19 நாட்கள்</span></td><td><span class="lang-en">Brush-cut or plough and leave the material on the field</span><span class="lang-ta">புதர் வெட்டி அல்லது உழுது, தழையை வயலிலேயே விடவும்</span></td></tr>
+        <tr><td><span class="lang-en">2nd</span><span class="lang-ta">இரண்டாம்</span></td><td><span class="lang-en">40 days</span><span class="lang-ta">40 நாட்கள்</span></td><td><span class="lang-en">Cut or plough in</span><span class="lang-ta">வெட்டி அல்லது மடக்கி உழவும்</span></td></tr>
+        <tr><td><span class="lang-en">3rd</span><span class="lang-ta">மூன்றாம்</span></td><td><span class="lang-en">90 days</span><span class="lang-ta">90 நாட்கள்</span></td><td><span class="lang-en">Cut or plough in before seeds mature</span><span class="lang-ta">விதை முற்றும் முன் வெட்டி அல்லது மடக்கி உழவும்</span></td></tr>
+      </table>
+    </div>
+    <p style="margin-top:0.8rem"><span class="lang-en">Each round adds more roots, biomass and microbial life than the one before. This is how chemically damaged land can be transformed within a year.</span><span class="lang-ta">ஒவ்வொரு சுற்றும் முந்தையதை விட அதிக வேர்கள், தழை, நுண்ணுயிர் வாழ்வைச் சேர்க்கிறது. இப்படித்தான் ரசாயனத்தால் பாதிக்கப்பட்ட நிலம் ஓராண்டுக்குள் மாற்றம் பெறுகிறது.</span></p>
+  </div>
+  <div class="media-slot" data-slot="three-course"></div>
+
+  <!-- Jeevamrutha -->
+  <div class="section-title"><span class="lang-en">Boost the soil with Jeevamrutha</span><span class="lang-ta">ஜீவாமிர்தத்தால் மண்ணுக்கு ஊட்டம்</span></div>
+  <div class="card">
+    <p><span class="lang-en"><b>Jeevamrutha</b> is a fermented natural liquid made from cow dung, cow urine, jaggery, pulse flour and a handful of healthy soil. It is packed with beneficial microbes that wake up the soil.</span><span class="lang-ta"><b>ஜீவாமிர்தம்</b> என்பது மாட்டுச் சாணம், கோமியம், வெல்லம், பயறு மாவு, ஒரு கைப்பிடி வளமான மண் ஆகியவற்றால் தயாரிக்கப்படும் புளிக்கவைத்த இயற்கைக் கரைசல். மண்ணை உயிர்ப்பிக்கும் நன்மை செய்யும் நுண்ணுயிர்கள் இதில் நிறைந்துள்ளன.</span></p>
+    <ul>
+      <li><span class="lang-en"><b>Dose:</b> 200 litres per acre, applied with irrigation water.</span><span class="lang-ta"><b>அளவு:</b> ஏக்கருக்கு 200 லிட்டர், பாசன நீருடன் கலந்து.</span></li>
+      <li><span class="lang-en"><b>How often:</b> every <b>15 days</b> is ideal, or at least <b>once a month</b>.</span><span class="lang-ta"><b>எத்தனை முறை:</b> <b>15 நாளுக்கு ஒருமுறை</b> சிறந்தது; குறைந்தது <b>மாதம் ஒருமுறை</b>.</span></li>
+    </ul>
+    <p style="margin-top:0.6rem"><span class="lang-en">Used along with multi-grain sowing, it greatly improves organic carbon, NPK and micronutrients.</span><span class="lang-ta">பல தானிய விதைப்புடன் சேர்த்துப் பயன்படுத்தினால், கரிமக் கார்பன், NPK, நுண்ணூட்டச் சத்துக்கள் பெருமளவு உயரும்.</span></p>
+  </div>
+  <div class="media-slot" data-slot="jeevamrutha"></div>
+
+  <div class="golden">
+    <span class="lang-en"><b>The golden rule: never leave your land bare.</b> Bare soil loses moisture, carbon and life to the sun and rain. Keep it covered with living plants or mulch at every stage.</span>
+    <span class="lang-ta"><b>பொன் விதி: நிலத்தை ஒருபோதும் வெறுமையாக விடாதீர்கள்.</b> வெறும் மண் வெயிலாலும் மழையாலும் ஈரம், கார்பன், உயிர் அனைத்தையும் இழக்கும். ஒவ்வொரு நிலையிலும் உயிருள்ள பயிர்களால் அல்லது மூடாக்கால் மூடி வையுங்கள்.</span>
+  </div>
+  <div class="media-slot" data-slot="mulch"></div>
+
+  <!-- ================= STEP 4 ================= -->
+  <div class="step-head" id="step4"><div class="step-no">4</div><h2><span class="lang-en">Monitor your progress</span><span class="lang-ta">முன்னேற்றத்தைக் கண்காணியுங்கள்</span></h2></div>
+
+  <div class="card">
+    <h3><span class="lang-en">After about 6 months, look for:</span><span class="lang-ta">சுமார் 6 மாதங்களுக்குப் பின் கவனிக்க வேண்டியவை:</span></h3>
+    <ul>
+      <li><span class="lang-en">More earthworms and darker, crumbly soil</span><span class="lang-ta">அதிக மண்புழுக்கள்; கருமையான, பொலபொலப்பான மண்</span></li>
+      <li><span class="lang-en">Soil that stays moist longer after rain or irrigation</span><span class="lang-ta">மழை அல்லது பாசனத்துக்குப் பின் நீண்ட நேரம் ஈரம் தங்கும் மண்</span></li>
+      <li><span class="lang-en">Water that soaks in faster instead of running off</span><span class="lang-ta">ஓடிவிடாமல் விரைவாக உள்ளே இறங்கும் நீர்</span></li>
+      <li><span class="lang-en">Healthier, greener crops with fewer pest problems</span><span class="lang-ta">பூச்சித் தொல்லை குறைந்த, ஆரோக்கியமான பசுமையான பயிர்கள்</span></li>
+    </ul>
+    <p style="margin-top:0.8rem"><span class="lang-en"><b>After about 1 year,</b> test the soil again with the same lab and the same sampling method. Compare the new report with the first one — especially <b>organic carbon</b>, pH and any nutrients that were low.</span><span class="lang-ta"><b>சுமார் ஓராண்டுக்குப் பின்,</b> அதே ஆய்வகத்தில், அதே மாதிரி முறையில் மீண்டும் பரிசோதியுங்கள். புதிய அறிக்கையை முதல் அறிக்கையுடன் ஒப்பிடுங்கள் — குறிப்பாக <b>கரிமக் கார்பன்</b>, pH, குறைவாக இருந்த சத்துக்கள்.</span></p>
+  </div>
+  <div class="media-slot" data-slot="progress"></div>
+
+  <!-- MISTAKES -->
+  <div class="section-title"><span class="lang-en">Common mistakes to avoid</span><span class="lang-ta">தவிர்க்க வேண்டிய பொதுவான தவறுகள்</span></div>
+  <div class="card">
+    <ul>
+      <li><span class="lang-en">Applying lime, gypsum, sulphur or fertilisers <b>without a soil test</b></span><span class="lang-ta"><b>மண் பரிசோதனை இல்லாமல்</b> சுண்ணாம்பு, ஜிப்சம், கந்தகம் அல்லது உரங்கள் இடுதல்</span></li>
+      <li><span class="lang-en">Applying <b>boron</b> without a test</span><span class="lang-ta">பரிசோதனை இல்லாமல் <b>போரான்</b> இடுதல்</span></li>
+      <li><span class="lang-en">Letting the green manure crop <b>set seed</b> before ploughing it in</span><span class="lang-ta">மடக்கி உழுவதற்கு முன் பசுந்தாள் பயிர் <b>விதை பிடிக்க</b> விடுதல்</span></li>
+      <li><span class="lang-en">Leaving the soil <b>bare</b> between crops</span><span class="lang-ta">பயிர்களுக்கு இடையில் மண்ணை <b>வெறுமையாக</b> விடுதல்</span></li>
+      <li><span class="lang-en">Expecting instant results — soil recovery is steady, season by season</span><span class="lang-ta">உடனடி பலனை எதிர்பார்த்தல் — மண் மீட்சி பருவம் பருவமாக, படிப்படியாக நடக்கும்</span></li>
+    </ul>
+  </div>
+
+  <!-- TAKEAWAY -->
+  <div class="golden">
+    <span class="lang-en"><b>Key takeaway: test first, treat correctly, and measure again.</b> Let the soil test guide every major decision, and let natural methods — multi-grain sowing, Jeevamrutha and permanent soil cover — do the rebuilding. The goal is soil with good organic carbon, balanced nutrients, active life, good structure and strong water-holding capacity.</span>
+    <span class="lang-ta"><b>முக்கியச் செய்தி: முதலில் பரிசோதியுங்கள், சரியாகச் சிகிச்சை செய்யுங்கள், மீண்டும் அளவிடுங்கள்.</b> ஒவ்வொரு முக்கிய முடிவையும் மண் பரிசோதனை வழிநடத்தட்டும்; பல தானிய விதைப்பு, ஜீவாமிர்தம், நிரந்தர மண் மூடாக்கு போன்ற இயற்கை முறைகள் மண்ணை மீட்டெடுக்கட்டும். நல்ல கரிமக் கார்பன், சமச்சீரான சத்துக்கள், உயிர்ப்பான நுண்ணுயிர்கள், நல்ல அமைப்பு, வலுவான நீர்ப்பிடிப்புத் திறன் கொண்ட மண்ணே இலக்கு.</span>
+  </div>
+
+  <div class="warn">
+    <span class="lang-en">Ranges on this page are general guidance from Indian soil-testing practice. Always confirm with your soil testing laboratory or local agriculture officer before applying any amendment.</span>
+    <span class="lang-ta">இப்பக்கத்தில் உள்ள அளவுகள் இந்திய மண் பரிசோதனை நடைமுறையின் பொதுவான வழிகாட்டுதல்கள். எந்தத் திருத்தப் பொருளையும் இடுவதற்கு முன் உங்கள் மண் பரிசோதனை ஆய்வகம் அல்லது உள்ளூர் வேளாண் அலுவலரிடம் உறுதிசெய்யுங்கள்.</span>
   </div>
 </main>
 
+<script src="js/page-media.js?v=20261205a"></script>
+<script src="js/media-slots.js?v=20261205a"></script>
 <script src="js/template.js?v=20261122c"></script>
 </body>
 </html>

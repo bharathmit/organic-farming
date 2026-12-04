@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 230" font-family="'Segoe UI','Noto Sans Tamil','Latha',Arial,sans-serif">
+  <rect width="820" height="230" fill="#fbfaf6"/>
+  <!-- scale 4.0 → 9.0 mapped to x 40 → 780 (148 px per unit) -->
+  <g>
+    <rect x="40"  y="90" width="74"  height="44" fill="#c62828"/>   <!-- <4.5 -->
+    <rect x="114" y="90" width="148" height="44" fill="#ef6c00"/>   <!-- 4.5–5.5 -->
+    <rect x="262" y="90" width="74"  height="44" fill="#f9a825"/>   <!-- 5.5–6.0 -->
+    <rect x="336" y="90" width="148" height="44" fill="#43a047"/>   <!-- 6.0–7.0 -->
+    <rect x="484" y="90" width="74"  height="44" fill="#26a69a"/>   <!-- 7.0–7.5 -->
+    <rect x="558" y="90" width="148" height="44" fill="#1e88e5"/>   <!-- 7.5–8.5 -->
+    <rect x="706" y="90" width="74"  height="44" fill="#3949ab"/>   <!-- >8.5 -->
+  </g>
+  <rect x="336" y="84" width="148" height="56" fill="none" stroke="#1b5e20" stroke-width="4" rx="4"/>
+  <g font-size="15" fill="#333" text-anchor="middle" font-weight="600">
+    <text x="40" y="160">4</text><text x="188" y="160">5</text><text x="336" y="160">6</text>
+    <text x="484" y="160">7</text><text x="632" y="160">8</text><text x="780" y="160">9</text>
+  </g>
+  <g stroke="#333" stroke-width="1.5">
+    <line x1="40" y1="134" x2="40" y2="142"/><line x1="188" y1="134" x2="188" y2="142"/><line x1="336" y1="134" x2="336" y2="142"/>
+    <line x1="484" y1="134" x2="484" y2="142"/><line x1="632" y1="134" x2="632" y2="142"/><line x1="780" y1="134" x2="780" y2="142"/>
+  </g>
+  <text x="410" y="60" font-size="18" font-weight="700" fill="#1b5e20" text-anchor="middle">Ideal 6.0 – 7.0 · சிறந்தது</text>
+  <path d="M410 66 L410 82" stroke="#1b5e20" stroke-width="2.5"/>
+  <text x="150" y="40" font-size="16" font-weight="600" fill="#c62828" text-anchor="middle">← Acidic · அமிலம்</text>
+  <text x="670" y="40" font-size="16" font-weight="600" fill="#1e88e5" text-anchor="middle">Alkaline · காரம் →</text>
+  <text x="188" y="195" font-size="13" fill="#555" text-anchor="middle">lime / dolomite · சுண்ணாம்பு</text>
+  <text x="632" y="195" font-size="13" fill="#555" text-anchor="middle">organic matter · கரிமப் பொருள்</text>
+  <text x="410" y="195" font-size="13" fill="#555" text-anchor="middle">maintain · பராமரிக்கவும்</text>
+</svg>
