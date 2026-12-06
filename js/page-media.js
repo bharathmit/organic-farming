@@ -161,6 +161,41 @@ window.PAGE_MEDIA = {
     }
   }
 
+  ,
+
+  /* ============ crops-water-management.html ============ */
+  "crops-water-management": {
+
+    "hero": {
+      img: "images/awd-paddy-infographic.jpg",
+      fit: "contain",
+      alt_en: "Infographic: Alternate Wetting and Drying (AWD) in rice — how it works, water tube design, installation, how to read the tube, crop stage timeline",
+      caption_en: "Alternate Wetting and Drying (AWD) in rice — save water, reduce methane, get stronger rice.",
+      caption_ta: "நெல்லில் மாற்று நனைத்தல் & உலர்த்துதல் (AWD) — நீர் சேமிப்பு, குறைந்த மீத்தேன், வலுவான நெல்.",
+      youtube: "https://www.youtube.com/watch?v=VHx0B2QIEgk",
+      video_label_en: "Watch: AWD irrigation explained",
+      video_label_ta: "வீடியோ: AWD பாசனம் விளக்கம்"
+    },
+
+    "video-innovations": {
+      img: "",
+      caption_en: "AWD in rice systems — how it cuts water use and methane (CGIAR '10 Innovations' series).",
+      caption_ta: "நெல்லில் AWD — நீர் பயன்பாட்டையும் மீத்தேனையும் எப்படிக் குறைக்கிறது (CGIAR '10 புதுமைகள்' தொடர்).",
+      youtube: "https://www.youtube.com/watch?v=VArztYfLMJ0",
+      video_label_en: "Watch: AWD in rice systems",
+      video_label_ta: "வீடியோ: நெல்லில் AWD"
+    },
+
+    "video-hindi": {
+      img: "",
+      caption_en: "Field demonstration of AWD and the water tube, in Hindi (IRRI).",
+      caption_ta: "AWD மற்றும் நீர்க் குழாய் வயல் செயல்விளக்கம், ஹிந்தியில் (IRRI).",
+      youtube: "https://www.youtube.com/watch?v=1JEexKtJowM",
+      video_label_en: "Watch: AWD in Hindi",
+      video_label_ta: "வீடியோ: AWD (ஹிந்தி)"
+    }
+  }
+
   /* Add other pages below, e.g.
   ,
   "fertilizer-green-manure": {

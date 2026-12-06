@@ -3,42 +3,289 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Crops water management | GreenRoots Farm Guide</title>
+  <title>Crops water management — AWD in paddy | GreenRoots Farm Guide</title>
   <link rel="stylesheet" href="css/style.css?v=20261206a" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
   <style>
     main.container { margin-top: 100px; padding-top: 2rem; padding-bottom: 3rem; }
-    @media(max-width: 768px) { main.container { margin-top: 80px; } }
+    @media(max-width: 768px) {
+      main.container { margin-top: 80px; }
+      .data-table { font-size: 0.82rem; }
+      .data-table th, .data-table td { padding: 8px 6px; }
+    }
     body:not(.tamil) main span.lang-en, body.tamil main span.lang-ta { display: inline; }
     .crumb { font-size: 0.85rem; color: #888; margin-bottom: 0.4rem; }
     h1 { font-size: 1.8rem; font-weight: 600; margin-bottom: 0.6rem; }
-    .sub { font-size: 1rem; color: #555; line-height: 1.7; margin-bottom: 1.5rem; max-width: 760px; }
-    .soon { display: inline-block; font-size: 0.8rem; padding: 4px 12px; border-radius: 20px; background: #fce8d1; color: #854F0B; font-weight: 500; margin-bottom: 1rem; }
-    .plan-box { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 1.2rem 1.4rem; max-width: 760px; }
-    .plan-box h2 { font-size: 1.05rem; margin-bottom: 0.6rem; }
-    .plan-box li { margin: 0 0 0.45rem 1.1rem; line-height: 1.5; color: #333; }
+    .sub { font-size: 1rem; color: #555; line-height: 1.7; margin-bottom: 1.2rem; max-width: 820px; }
+    .step-head { display: flex; align-items: center; gap: 12px; margin: 2.6rem 0 0.9rem; scroll-margin-top: 100px; }
+    .step-no { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; background: #2d6a4f; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .step-head h2 { font-size: 1.35rem; font-weight: 600; color: #1f3d2b; margin: 0; }
+    .section-title { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #999; margin: 1.6rem 0 0.7rem; }
+    .card { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 1.2rem 1.4rem; margin-bottom: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .card p { line-height: 1.7; color: #333; margin-bottom: 0.6rem; }
+    .card p:last-child { margin-bottom: 0; }
+    .card h3 { font-size: 1.05rem; margin-bottom: 0.6rem; color: #2d6a4f; }
+    .card ul, .card ol { margin: 0; }
+    .card li { margin: 0 0 0.5rem 1.2rem; line-height: 1.55; color: #333; }
+    .table-wrap { overflow-x: auto; margin-top: 0.4rem; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .data-table th, .data-table td { border-bottom: 1px solid #eee; padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.5; }
+    .data-table th { background: #f5f5f5; font-weight: 600; color: #555; }
+    .data-table td:first-child { font-weight: 600; color: #444; }
+    .data-table tr.ideal td { background: #eef7ee; }
+    .data-table tr.alert td { background: #fdecea; font-weight: 600; color: #8a1f17; }
+    .note { font-size: 0.88rem; color: #2e6b27; background: #e8f5e9; border-radius: 8px; padding: 10px 12px; margin-top: 0.9rem; line-height: 1.55; }
+    .warn { font-size: 0.88rem; color: #854F0B; background: #fdf4e6; border-radius: 8px; padding: 10px 12px; margin-top: 0.9rem; line-height: 1.55; }
+    .pick-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 0.5rem; }
+    .pick { display: block; background: #f5f5f5; border-radius: 10px; padding: 0.8rem 1rem; color: inherit; text-decoration: none; }
+    a.pick:hover { background: #e8f5e9; }
+    .pick-lbl { font-size: 0.8rem; color: #888; margin-bottom: 0.25rem; }
+    .pick-val { font-weight: 600; color: #2d6a4f; line-height: 1.4; }
+    .golden { background: #2d6a4f; color: #fff; border-radius: 12px; padding: 1.1rem 1.4rem; margin: 1rem 0; line-height: 1.6; font-size: 1.02rem; }
+    .golden b { color: #d8f3dc; }
+    .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .flow-box { background: #eef7ee; border-radius: 10px; padding: 0.9rem 1rem; }
+    .flow-box h3 { font-size: 1rem; margin-bottom: 0.35rem; color: #1f3d2b; }
+    .flow-box p { font-size: 0.92rem; line-height: 1.55; color: #333; margin: 0; }
+    .flow-box .n { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: #2d6a4f; color: #fff; font-size: 0.8rem; align-items: center; justify-content: center; margin-right: 6px; }
+    .stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .stage { border-radius: 10px; padding: 0.8rem 0.8rem; font-size: 0.88rem; line-height: 1.45; }
+    .stage b { display: block; font-size: 0.95rem; margin-bottom: 2px; }
+    .stage .d { display: block; font-size: 0.78rem; opacity: 0.8; margin-bottom: 6px; }
+    .s1 { background: #e3f2fd; } .s2 { background: #e8f5e9; } .s3 { background: #fff3e0; } .s4 { background: #f3e5f5; } .s5 { background: #f1f8e9; }
+    .benefits { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .benefit { background: #f5f5f5; border-radius: 10px; padding: 0.9rem 1rem; }
+    .benefit b { color: #2d6a4f; display: block; margin-bottom: 4px; }
+    .benefit span { font-size: 0.92rem; line-height: 1.5; color: #333; }
+    .yt-list a { color: #c4302b; font-weight: 600; }
+    @media(max-width: 768px) {
+      .flow { grid-template-columns: 1fr; }
+      .stages { grid-template-columns: 1fr 1fr; }
+    }
 
+    /* Media slots (filled from js/page-media.js) */
+    .media-slot { margin: 1rem 0 1.2rem; max-width: 820px; }
+    .media-fig { margin: 0; background: #fff; border: 1px solid #e4e4e4; border-radius: 12px; overflow: hidden; }
+    .media-fig img { display: block; width: 100%; height: auto; max-height: 440px; object-fit: cover; background: #f3f3f3; }
+    .media-fig.media-contain img { max-height: none; object-fit: contain; background: #fbfaf6; }
+    .media-fig figcaption { font-size: 0.86rem; color: #555; padding: 0.6rem 0.9rem; line-height: 1.5; }
+    .media-credit { display: block; color: #999; font-size: 0.75rem; margin-top: 2px; }
+    .media-credit a { color: #999; }
+    .media-video-btn { display: flex; align-items: center; gap: 6px; margin: 0 0.9rem 0.9rem; padding: 0.55rem 1rem; border: 0; border-radius: 22px; background: #c4302b; color: #fff; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .media-video-btn:hover { background: #a52722; }
+    .media-video { position: relative; padding-top: 56.25%; }
+    .media-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   </style>
 </head>
 <body>
 
-<main class="container">
+<main class="container" data-media-page="crops-water-management">
   <div class="crumb"><span class="lang-en">Organic Farming Guide</span><span class="lang-ta">இயற்கை விவசாய வழிகாட்டி</span></div>
   <h1><span class="lang-en">Crops water management</span><span class="lang-ta">பயிர் நீர் மேலாண்மை</span></h1>
-  <span class="soon"><span class="lang-en">Guide coming soon</span><span class="lang-ta">வழிகாட்டி விரைவில்</span></span>
-  <p class="sub"><span class="lang-en">How much water each crop needs, when to irrigate, and how to save water with organic practices like mulching and soil organic matter.</span><span class="lang-ta">ஒவ்வொரு பயிருக்கும் தேவையான நீர் அளவு, எப்போது பாசனம் செய்வது, மூடாக்கு &amp; மண் அங்ககப் பொருள் போன்ற இயற்கை முறைகளால் நீரைச் சேமிப்பது எப்படி.</span></p>
-  <div class="plan-box">
-    <h2><span class="lang-en">This page will cover</span><span class="lang-ta">இந்தப் பக்கத்தில் இடம்பெறுவது</span></h2>
+  <p class="sub">
+    <span class="lang-en">Give the crop the water it needs — not more. This guide explains Alternate Wetting and Drying (AWD), a simple field method to save irrigation water, with paddy as the worked example.</span>
+    <span class="lang-ta">பயிருக்குத் தேவையான நீரை மட்டும் கொடுங்கள் — அதிகமாக அல்ல. பாசன நீரைச் சேமிக்கும் எளிய வயல் முறையான மாற்று நனைத்தல் &amp; உலர்த்துதல் (AWD) பற்றி, நெல்லை உதாரணமாகக் கொண்டு இந்த வழிகாட்டி விளக்குகிறது.</span>
+  </p>
+
+  <div class="media-slot" data-slot="hero"></div>
+
+  <!-- INTRODUCTION -->
+  <div class="section-title"><span class="lang-en">The basic idea</span><span class="lang-ta">அடிப்படைக் கருத்து</span></div>
+  <div class="card">
+    <p>
+      <span class="lang-en">Many farmers keep paddy fields flooded from transplanting to harvest. But rice does not need standing water all the time — much of that water simply soaks down or evaporates. With AWD, you let the field dry a little, check the water level with a simple perforated pipe, and irrigate again only when it is really needed.</span>
+      <span class="lang-ta">பல விவசாயிகள் நடவு முதல் அறுவடை வரை நெல் வயலில் எப்போதும் நீர் தேக்கி வைக்கிறார்கள். ஆனால் நெல்லுக்கு எல்லா நேரமும் தேங்கிய நீர் தேவையில்லை — அந்த நீரில் பெரும்பகுதி மண்ணுக்குள் இறங்கியோ ஆவியாகியோ வீணாகிறது. AWD முறையில் வயலைச் சற்று உலர விட்டு, ஒரு எளிய துளையிட்ட குழாய் மூலம் நீர் மட்டத்தைப் பார்த்து, உண்மையில் தேவைப்படும்போது மட்டும் மீண்டும் பாசனம் செய்கிறோம்.</span>
+    </p>
+    <p>
+      <span class="lang-en">The same principle — <b>water by need, measured in the field, not by habit</b> — applies to every crop. Paddy is used here because it uses the most water.</span>
+      <span class="lang-ta">இதே கொள்கை — <b>பழக்கத்தால் அல்ல, வயலில் அளந்து, தேவைக்கேற்ப நீர்</b> — எல்லாப் பயிர்களுக்கும் பொருந்தும். நெல் அதிக நீர் எடுக்கும் பயிர் என்பதால் இங்கு உதாரணமாக எடுக்கப்பட்டுள்ளது.</span>
+    </p>
+  </div>
+
+  <div class="pick-list">
+    <a class="pick" href="#step1"><div class="pick-lbl"><span class="lang-en">Step 1</span><span class="lang-ta">படி 1</span></div><div class="pick-val"><span class="lang-en">Understand AWD</span><span class="lang-ta">AWD-ஐப் புரிந்துகொள்ளுங்கள்</span></div></a>
+    <a class="pick" href="#step2"><div class="pick-lbl"><span class="lang-en">Step 2</span><span class="lang-ta">படி 2</span></div><div class="pick-val"><span class="lang-en">Make &amp; install the water tube</span><span class="lang-ta">நீர்க் குழாய் செய்து பொருத்துங்கள்</span></div></a>
+    <a class="pick" href="#step3"><div class="pick-lbl"><span class="lang-en">Step 3</span><span class="lang-ta">படி 3</span></div><div class="pick-val"><span class="lang-en">Read the tube &amp; irrigate</span><span class="lang-ta">குழாயைப் பார்த்துப் பாசனம்</span></div></a>
+    <a class="pick" href="#step4"><div class="pick-lbl"><span class="lang-en">Step 4</span><span class="lang-ta">படி 4</span></div><div class="pick-val"><span class="lang-en">Paddy season example</span><span class="lang-ta">நெல் பருவ உதாரணம்</span></div></a>
+    <a class="pick" href="#videos"><div class="pick-lbl"><span class="lang-en">Watch</span><span class="lang-ta">பாருங்கள்</span></div><div class="pick-val"><span class="lang-en">YouTube videos</span><span class="lang-ta">YouTube வீடியோக்கள்</span></div></a>
+  </div>
+
+  <!-- ================= STEP 1 ================= -->
+  <div class="step-head" id="step1"><div class="step-no">1</div><h2><span class="lang-en">What is AWD and how it works</span><span class="lang-ta">AWD என்றால் என்ன, எப்படிச் செயல்படுகிறது</span></h2></div>
+
+  <div class="card">
+    <h3><span class="lang-en">What is AWD?</span><span class="lang-ta">AWD என்றால் என்ன?</span></h3>
+    <p>
+      <span class="lang-en">Alternate Wetting and Drying (AWD) — also called controlled or intermittent irrigation — is a water-saving method for lowland (wetland) rice. Instead of keeping the field continuously flooded, it is irrigated, then allowed to dry naturally until the water drops below the soil surface, and then irrigated again. It was developed and promoted by the International Rice Research Institute (IRRI) and is recommended by Indian agricultural universities including TNAU.</span>
+      <span class="lang-ta">மாற்று நனைத்தல் &amp; உலர்த்துதல் (AWD) — கட்டுப்படுத்தப்பட்ட அல்லது இடைவிட்ட பாசனம் என்றும் அழைக்கப்படும் — நஞ்சை நெல்லுக்கான நீர் சேமிப்பு முறை. வயலில் தொடர்ந்து நீர் தேக்காமல், பாசனம் செய்து, நீர் மண் மட்டத்துக்குக் கீழே இறங்கும் வரை இயற்கையாக உலர விட்டு, மீண்டும் பாசனம் செய்வது. இது சர்வதேச நெல் ஆராய்ச்சி நிறுவனத்தால் (IRRI) உருவாக்கப்பட்டது; TNAU உட்பட இந்திய வேளாண் பல்கலைக்கழகங்கள் பரிந்துரைக்கின்றன.</span>
+    </p>
+  </div>
+
+  <div class="flow">
+    <div class="flow-box">
+      <h3><span class="n">1</span><span class="lang-en">Flood</span><span class="lang-ta">நனைத்தல்</span></h3>
+      <p><span class="lang-en">Irrigate until there is a shallow layer of about <b>5 cm</b> water on the field.</span><span class="lang-ta">வயலில் சுமார் <b>5 செ.மீ.</b> மெல்லிய நீர் அடுக்கு இருக்கும் வரை பாசனம் செய்யுங்கள்.</span></p>
+    </div>
+    <div class="flow-box">
+      <h3><span class="n">2</span><span class="lang-en">Let it dry</span><span class="lang-ta">உலர விடுதல்</span></h3>
+      <p><span class="lang-en">Stop irrigating. The water is used by the crop, evaporates and soaks down — the level drops naturally.</span><span class="lang-ta">பாசனத்தை நிறுத்துங்கள். பயிர் எடுத்துக்கொள்வது, ஆவியாதல், மண்ணுக்குள் இறங்குதல் மூலம் நீர் மட்டம் இயற்கையாகக் குறையும்.</span></p>
+    </div>
+    <div class="flow-box">
+      <h3><span class="n">3</span><span class="lang-en">Watch the tube</span><span class="lang-ta">குழாயைக் கவனித்தல்</span></h3>
+      <p><span class="lang-en">Check the water inside the field tube. When it is <b>15 cm below the soil surface</b>, irrigate again.</span><span class="lang-ta">வயல் குழாய்க்குள் நீரைப் பாருங்கள். அது <b>மண் மட்டத்திலிருந்து 15 செ.மீ. கீழே</b> சென்றதும் மீண்டும் பாசனம் செய்யுங்கள்.</span></p>
+    </div>
+  </div>
+
+  <div class="golden">
+    <span class="lang-en"><b>The AWD rule:</b> re-irrigate when the water in the tube falls to about <b>15 cm below the soil surface</b>, and fill back to about <b>5 cm</b> standing water. The soil stays moist enough for the roots, so yield is protected.</span>
+    <span class="lang-ta"><b>AWD விதி:</b> குழாயில் நீர் <b>மண் மட்டத்திலிருந்து சுமார் 15 செ.மீ. கீழே</b> சென்றதும் மீண்டும் பாசனம் செய்து, சுமார் <b>5 செ.மீ.</b> நீர் தேங்கும் வரை நிரப்புங்கள். வேர்களுக்குத் தேவையான ஈரம் மண்ணில் இருப்பதால் மகசூல் பாதிக்காது.</span>
+  </div>
+
+  <!-- ================= STEP 2 ================= -->
+  <div class="step-head" id="step2"><div class="step-no">2</div><h2><span class="lang-en">Make and install the field water tube</span><span class="lang-ta">வயல் நீர்க் குழாய் செய்து பொருத்துதல்</span></h2></div>
+
+  <div class="card">
+    <h3><span class="lang-en">Tube design</span><span class="lang-ta">குழாய் வடிவமைப்பு</span></h3>
+    <p><span class="lang-en">A short piece of PVC pipe (or bamboo) with holes lets you "see" the water below the soil surface. It costs very little and lasts many seasons.</span><span class="lang-ta">துளையிட்ட சிறிய PVC குழாய் (அல்லது மூங்கில்) மண்ணுக்குக் கீழே உள்ள நீரை "பார்க்க" உதவுகிறது. செலவு மிகக் குறைவு; பல பருவங்களுக்குப் பயன்படும்.</span></p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th><span class="lang-en">Item</span><span class="lang-ta">அம்சம்</span></th><th><span class="lang-en">Specification</span><span class="lang-ta">அளவு</span></th></tr>
+        <tr><td><span class="lang-en">Pipe diameter</span><span class="lang-ta">குழாய் விட்டம்</span></td><td><span class="lang-en">15 cm (10–15 cm works — wide enough to put your hand in)</span><span class="lang-ta">15 செ.மீ. (10–15 செ.மீ. போதும் — கை நுழையும் அகலம்)</span></td></tr>
+        <tr><td><span class="lang-en">Pipe length</span><span class="lang-ta">குழாய் நீளம்</span></td><td><span class="lang-en">30 cm</span><span class="lang-ta">30 செ.மீ.</span></td></tr>
+        <tr><td><span class="lang-en">Hole size</span><span class="lang-ta">துளை அளவு</span></td><td><span class="lang-en">5–10 mm</span><span class="lang-ta">5–10 மி.மீ.</span></td></tr>
+        <tr><td><span class="lang-en">Hole spacing</span><span class="lang-ta">துளை இடைவெளி</span></td><td><span class="lang-en">About 2.5 cm apart, all around the pipe, on the part that goes into the soil</span><span class="lang-ta">சுமார் 2.5 செ.மீ. இடைவெளியில், குழாயைச் சுற்றிலும், மண்ணுக்குள் செல்லும் பகுதியில்</span></td></tr>
+        <tr><td><span class="lang-en">Depth in soil</span><span class="lang-ta">மண்ணுக்குள் ஆழம்</span></td><td><span class="lang-en">15 cm below the soil surface</span><span class="lang-ta">மண் மட்டத்திலிருந்து 15 செ.மீ. கீழே</span></td></tr>
+        <tr><td><span class="lang-en">Above soil</span><span class="lang-ta">மண்ணுக்கு மேலே</span></td><td><span class="lang-en">15 cm (top left open)</span><span class="lang-ta">15 செ.மீ. (மேல் பகுதி திறந்திருக்கும்)</span></td></tr>
+        <tr><td><span class="lang-en">Number of tubes</span><span class="lang-ta">குழாய்களின் எண்ணிக்கை</span></td><td><span class="lang-en">At least 2 per field</span><span class="lang-ta">ஒரு வயலுக்குக் குறைந்தது 2</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="lang-en">Installation steps</span><span class="lang-ta">பொருத்தும் முறை</span></h3>
+    <ol>
+      <li><span class="lang-en">Cut a 30 cm pipe and drill holes (5–10 mm) about 2.5 cm apart around the lower 15 cm.</span><span class="lang-ta">30 செ.மீ. குழாயை வெட்டி, கீழ் 15 செ.மீ. பகுதியைச் சுற்றி சுமார் 2.5 செ.மீ. இடைவெளியில் 5–10 மி.மீ. துளைகள் இடுங்கள்.</span></li>
+      <li><span class="lang-en">Push or hammer it straight down so 15 cm is in the soil and 15 cm stays above. Do not push through the hard plough pan below.</span><span class="lang-ta">15 செ.மீ. மண்ணுக்குள்ளும் 15 செ.மீ. மேலேயும் இருக்குமாறு நேராக அழுத்தி/அடித்துப் பொருத்துங்கள். கீழே உள்ள கடினமான உழவு அடுக்கைத் துளைக்க வேண்டாம்.</span></li>
+      <li><span class="lang-en">Scoop out the soil inside the tube so you can see the bottom.</span><span class="lang-ta">குழாய்க்குள் உள்ள மண்ணை எடுத்து அடிப்பகுதி தெரியும்படி செய்யுங்கள்.</span></li>
+      <li><span class="lang-en">Install the tubes a short distance inside the field, at places that represent the field — for example one in the near half and one in the far half.</span><span class="lang-ta">வயலின் தன்மையைக் காட்டும் இடங்களில் — உதாரணமாக அருகிலுள்ள பாதியில் ஒன்று, தொலைவிலுள்ள பாதியில் ஒன்று — வரப்பிலிருந்து சற்று உள்ளே பொருத்துங்கள்.</span></li>
+    </ol>
+    <div class="warn"><span class="lang-en"><b>Placement tip:</b> avoid putting a tube right next to the water inlet, a bund, a drain or an unusually wet or dry patch — it will give a wrong reading.</span><span class="lang-ta"><b>இடம் தேர்வு:</b> நீர் வரும் மடை, வரப்பு, வடிகால் அல்லது அசாதாரணமாக ஈரமான/வறண்ட இடத்தின் அருகே குழாயை வைக்க வேண்டாம் — தவறான அளவு காட்டும்.</span></div>
+  </div>
+
+  <!-- ================= STEP 3 ================= -->
+  <div class="step-head" id="step3"><div class="step-no">3</div><h2><span class="lang-en">Read the tube and decide when to irrigate</span><span class="lang-ta">குழாயைப் பார்த்துப் பாசன நேரம் முடிவு செய்தல்</span></h2></div>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th><span class="lang-en">Water level inside tube</span><span class="lang-ta">குழாய்க்குள் நீர் மட்டம்</span></th><th><span class="lang-en">What it means / what to do</span><span class="lang-ta">பொருள் / செய்ய வேண்டியது</span></th></tr>
+        <tr><td><span class="lang-en">Above soil surface</span><span class="lang-ta">மண் மட்டத்துக்கு மேல்</span></td><td><span class="lang-en">Field is flooded — no action</span><span class="lang-ta">வயலில் நீர் தேங்கியுள்ளது — எதுவும் தேவையில்லை</span></td></tr>
+        <tr class="ideal"><td><span class="lang-en">0 to 5 cm below</span><span class="lang-ta">0 – 5 செ.மீ. கீழே</span></td><td><span class="lang-en">Soil is moist — keep watching</span><span class="lang-ta">மண் ஈரமாக உள்ளது — தொடர்ந்து கவனியுங்கள்</span></td></tr>
+        <tr class="ideal"><td><span class="lang-en">5 to 10 cm below</span><span class="lang-ta">5 – 10 செ.மீ. கீழே</span></td><td><span class="lang-en">Still fine — keep watching</span><span class="lang-ta">இன்னும் சரி — தொடர்ந்து கவனியுங்கள்</span></td></tr>
+        <tr><td><span class="lang-en">10 to 12.5 cm below</span><span class="lang-ta">10 – 12.5 செ.மீ. கீழே</span></td><td><span class="lang-en">Get ready to irrigate (arrange pump / canal turn)</span><span class="lang-ta">பாசனத்துக்குத் தயாராகுங்கள் (மோட்டார் / கால்வாய் முறை ஏற்பாடு)</span></td></tr>
+        <tr class="alert"><td><span class="lang-en">15 cm below</span><span class="lang-ta">15 செ.மீ. கீழே</span></td><td><span class="lang-en">Irrigate now — fill back to about 5 cm standing water</span><span class="lang-ta">இப்போதே பாசனம் — சுமார் 5 செ.மீ. நீர் தேங்கும் வரை நிரப்புங்கள்</span></td></tr>
+      </table>
+    </div>
+    <div class="note"><span class="lang-en">How many days between irrigations depends on soil, weather and crop — it can be 1 day to more than 10 days. On sandy or light soils the water drops faster; check more often and you may need to re-irrigate earlier. Always go by the tube, not the calendar.</span><span class="lang-ta">இரண்டு பாசனங்களுக்கு இடையிலான நாட்கள் மண், வானிலை, பயிரைப் பொறுத்தது — 1 நாள் முதல் 10 நாட்களுக்கு மேல் இருக்கலாம். மணல்/லேசான மண்ணில் நீர் வேகமாக இறங்கும்; அடிக்கடி பார்த்து, முன்னதாகவே பாசனம் தேவைப்படலாம். எப்போதும் நாள்காட்டியை அல்ல, குழாயையே பாருங்கள்.</span></div>
+  </div>
+
+  <!-- ================= STEP 4 ================= -->
+  <div class="step-head" id="step4"><div class="step-no">4</div><h2><span class="lang-en">Example: AWD across a paddy season</span><span class="lang-ta">உதாரணம்: நெல் பருவம் முழுவதும் AWD</span></h2></div>
+
+  <p class="sub"><span class="lang-en">For a typical 115-day transplanted paddy crop. Days are counted from transplanting.</span><span class="lang-ta">சுமார் 115 நாள் நடவு நெல் பயிருக்கு. நாட்கள் நடவு செய்த நாளிலிருந்து கணக்கிடப்படுகின்றன.</span></p>
+
+  <div class="stages">
+    <div class="stage s1"><b><span class="lang-en">Establishment</span><span class="lang-ta">நிலைப்படுதல்</span></b><span class="d"><span class="lang-en">Day 1–14</span><span class="lang-ta">நாள் 1–14</span></span><span class="lang-en">Keep 2–5 cm standing water</span><span class="lang-ta">2–5 செ.மீ. நீர் தேக்கவும்</span></div>
+    <div class="stage s2"><b><span class="lang-en">Vegetative</span><span class="lang-ta">தூர் கட்டும் பருவம்</span></b><span class="d"><span class="lang-en">Day 15–55</span><span class="lang-ta">நாள் 15–55</span></span><span class="lang-en">AWD cycles (dry to 15 cm)</span><span class="lang-ta">AWD சுழற்சி (15 செ.மீ. வரை உலர)</span></div>
+    <div class="stage s3"><b><span class="lang-en">Flowering</span><span class="lang-ta">பூக்கும் பருவம்</span></b><span class="d"><span class="lang-en">Day 55–70</span><span class="lang-ta">நாள் 55–70</span></span><span class="lang-en">Pause AWD — keep 5 cm water</span><span class="lang-ta">AWD நிறுத்தம் — 5 செ.மீ. நீர்</span></div>
+    <div class="stage s4"><b><span class="lang-en">Grain filling</span><span class="lang-ta">பால் பிடிக்கும் பருவம்</span></b><span class="d"><span class="lang-en">Day 70–100</span><span class="lang-ta">நாள் 70–100</span></span><span class="lang-en">Resume AWD cycles</span><span class="lang-ta">AWD சுழற்சி மீண்டும்</span></div>
+    <div class="stage s5"><b><span class="lang-en">Ripening</span><span class="lang-ta">முதிர்ச்சி</span></b><span class="d"><span class="lang-en">Day 100–115</span><span class="lang-ta">நாள் 100–115</span></span><span class="lang-en">Drain 1–2 weeks before harvest</span><span class="lang-ta">அறுவடைக்கு 1–2 வாரம் முன் நீர் வடிக்கவும்</span></div>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th><span class="lang-en">Stage</span><span class="lang-ta">பருவம்</span></th><th><span class="lang-en">Water management</span><span class="lang-ta">நீர் மேலாண்மை</span></th></tr>
+        <tr><td><span class="lang-en">Establishment (Day 1–14)</span><span class="lang-ta">நிலைப்படுதல் (நாள் 1–14)</span></td><td><span class="lang-en">Keep 2–5 cm shallow water so seedlings recover and take root, and to suppress early weeds.</span><span class="lang-ta">நாற்றுகள் வேரூன்றவும், ஆரம்பக் களைகளைக் கட்டுப்படுத்தவும் 2–5 செ.மீ. மெல்லிய நீர் தேக்கவும்.</span></td></tr>
+        <tr><td><span class="lang-en">Vegetative / tillering (Day 15–55)</span><span class="lang-ta">தூர் கட்டுதல் (நாள் 15–55)</span></td><td><span class="lang-en">Start AWD. Let the tube level fall to 15 cm below the surface, then re-irrigate to 5 cm.</span><span class="lang-ta">AWD தொடங்குங்கள். குழாய் நீர் 15 செ.மீ. கீழே சென்றதும் 5 செ.மீ. வரை பாசனம் செய்யுங்கள்.</span></td></tr>
+        <tr class="alert"><td><span class="lang-en">Flowering (about Day 55–70)</span><span class="lang-ta">பூக்கும் பருவம் (சுமார் நாள் 55–70)</span></td><td><span class="lang-en">Do NOT let the field dry. Keep about 5 cm water from one week before flowering to one week after.</span><span class="lang-ta">வயலை உலர விடக் கூடாது. பூப்பதற்கு ஒரு வாரம் முன்பிருந்து ஒரு வாரம் பின்பு வரை சுமார் 5 செ.மீ. நீர் வைத்திருங்கள்.</span></td></tr>
+        <tr><td><span class="lang-en">Grain filling (Day 70–100)</span><span class="lang-ta">பால் பிடித்தல் (நாள் 70–100)</span></td><td><span class="lang-en">Resume AWD cycles once flowering is complete.</span><span class="lang-ta">பூத்தல் முடிந்ததும் AWD சுழற்சியை மீண்டும் தொடங்குங்கள்.</span></td></tr>
+        <tr><td><span class="lang-en">Ripening (Day 100–115)</span><span class="lang-ta">முதிர்ச்சி (நாள் 100–115)</span></td><td><span class="lang-en">Stop irrigation and drain the field 1–2 weeks before harvest.</span><span class="lang-ta">அறுவடைக்கு 1–2 வாரம் முன் பாசனத்தை நிறுத்தி நீரை வடியுங்கள்.</span></td></tr>
+      </table>
+    </div>
+    <div class="warn"><span class="lang-en"><b>Important:</b> these days are for a 115-day variety. Short- and long-duration varieties shift the stages. Watch the crop — pause AWD when the panicles start to emerge, not just on a fixed date.</span><span class="lang-ta"><b>முக்கியம்:</b> இந்த நாட்கள் 115 நாள் ரகத்துக்கானவை. குறுகிய/நீண்ட கால ரகங்களில் பருவங்கள் மாறும். பயிரைக் கவனியுங்கள் — குறிப்பிட்ட தேதியை மட்டும் அல்லாமல், கதிர் வெளிவரத் தொடங்கும்போது AWD-ஐ நிறுத்துங்கள்.</span></div>
+  </div>
+
+  <div class="card">
+    <h3><span class="lang-en">When to start AWD</span><span class="lang-ta">AWD எப்போது தொடங்குவது</span></h3>
     <ul>
-      <li><span class="lang-en">Crop-wise water requirement and critical stages</span><span class="lang-ta">பயிர் வாரியான நீர்த் தேவை &amp; முக்கிய நிலைகள்</span></li>
-      <li><span class="lang-en">Irrigation methods: flood, furrow, drip, sprinkler</span><span class="lang-ta">பாசன முறைகள்: வெள்ளப் பாசனம், சால், சொட்டு நீர், தெளிப்பு நீர்</span></li>
-      <li><span class="lang-en">Paddy: alternate wetting &amp; drying (AWD)</span><span class="lang-ta">நெல்: மாற்று நனைத்தல் &amp; உலர்த்துதல் (AWD)</span></li>
-      <li><span class="lang-en">Mulching and soil moisture conservation</span><span class="lang-ta">மூடாக்கு &amp; மண் ஈரப்பதப் பாதுகாப்பு</span></li>
-      <li><span class="lang-en">Irrigation scheduling by season</span><span class="lang-ta">பருவ வாரியான பாசன அட்டவணை</span></li>
+      <li><span class="lang-en"><b>Transplanted paddy:</b> after 1–2 weeks of shallow water, once the seedlings are established.</span><span class="lang-ta"><b>நடவு நெல்:</b> 1–2 வாரம் மெல்லிய நீருக்குப் பிறகு, நாற்றுகள் நிலைத்ததும்.</span></li>
+      <li><span class="lang-en"><b>Direct-seeded paddy:</b> when seedlings are about 10 cm tall — usually 2–3 weeks after sowing.</span><span class="lang-ta"><b>நேரடி விதைப்பு நெல்:</b> நாற்றுகள் சுமார் 10 செ.மீ. உயரம் வந்ததும் — பொதுவாக விதைத்து 2–3 வாரம் கழித்து.</span></li>
+      <li><span class="lang-en"><b>Heavy weeds:</b> delay to about 3 weeks after transplanting, after the first weeding (e.g. cono weeder).</span><span class="lang-ta"><b>களை அதிகமானால்:</b> முதல் களையெடுப்புக்குப் பிறகு (எ.கா. கோனோ களைக்கருவி), நடவுக்குச் சுமார் 3 வாரம் கழித்துத் தொடங்குங்கள்.</span></li>
     </ul>
   </div>
+
+  <div class="card">
+    <h3><span class="lang-en">Organic tip: feed on dry soil</span><span class="lang-ta">இயற்கை குறிப்பு: உலர் மண்ணில் ஊட்டம்</span></h3>
+    <p><span class="lang-en">AWD gives you a natural window for top-dressing. Apply jeevamrutham, panchagavya or other liquid manures through the irrigation water, or spread solid organic manure, on the drained soil just before you re-irrigate — the water carries the nutrients into the root zone instead of letting them float and run off.</span><span class="lang-ta">AWD மேலுரம் இட இயல்பான வாய்ப்பைத் தருகிறது. மீண்டும் பாசனம் செய்வதற்குச் சற்று முன், நீர் வடிந்த மண்ணில் திட இயற்கை எருவைத் தூவுங்கள், அல்லது ஜீவாமிர்தம், பஞ்சகவ்யா போன்ற திரவ உரங்களைப் பாசன நீருடன் கொடுங்கள் — சத்துகள் மிதந்து வெளியேறாமல் நீருடன் வேர்ப் பகுதிக்குச் செல்லும்.</span></p>
+  </div>
+
+  <!-- BENEFITS & CAUTIONS -->
+  <div class="section-title"><span class="lang-en">Benefits</span><span class="lang-ta">பயன்கள்</span></div>
+  <div class="benefits">
+    <div class="benefit"><b><span class="lang-en">💧 Saves water</span><span class="lang-ta">💧 நீர் சேமிப்பு</span></b><span class="lang-en">Typically 15–30% less irrigation water than continuous flooding, without loss of yield when done correctly.</span><span class="lang-ta">சரியாகச் செய்தால், மகசூல் குறையாமல், தொடர் நீர் தேக்கத்தை விட பொதுவாக 15–30% குறைவான பாசன நீர்.</span></div>
+    <div class="benefit"><b><span class="lang-en">🌍 Less methane</span><span class="lang-ta">🌍 குறைந்த மீத்தேன்</span></b><span class="lang-en">Air entering the soil cuts methane from paddy fields — reductions of up to about 48% have been reported.</span><span class="lang-ta">மண்ணுக்குள் காற்று செல்வதால் நெல் வயல் மீத்தேன் குறைகிறது — சுமார் 48% வரை குறைவு பதிவாகியுள்ளது.</span></div>
+    <div class="benefit"><b><span class="lang-en">🌾 Stronger roots</span><span class="lang-ta">🌾 வலுவான வேர்கள்</span></b><span class="lang-en">Roots grow deeper, so plants stand better and lodge (fall over) less.</span><span class="lang-ta">வேர்கள் ஆழமாக வளர்வதால் பயிர் உறுதியாக நிற்கும்; சாய்வது குறையும்.</span></div>
+    <div class="benefit"><b><span class="lang-en">💰 Lower costs</span><span class="lang-ta">💰 குறைந்த செலவு</span></b><span class="lang-en">Less pumping means lower electricity or diesel and labour costs.</span><span class="lang-ta">குறைவான மோட்டார் இயக்கத்தால் மின்சாரம்/டீசல், கூலிச் செலவு குறையும்.</span></div>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <h3><span class="lang-en">Cautions</span><span class="lang-ta">எச்சரிக்கைகள்</span></h3>
+    <ul>
+      <li><span class="lang-en"><b>Flowering:</b> never let the field dry during flowering — this is when water stress hurts yield most.</span><span class="lang-ta"><b>பூக்கும் பருவம்:</b> பூக்கும் நேரத்தில் வயலை ஒருபோதும் உலர விடாதீர்கள் — இந்தப் பருவ நீர்ப் பற்றாக்குறையே மகசூலை அதிகம் பாதிக்கும்.</span></li>
+      <li><span class="lang-en"><b>Weeds:</b> dry periods let more weeds come up — plan timely weeding.</span><span class="lang-ta"><b>களைகள்:</b> உலர் காலங்களில் களைகள் அதிகம் முளைக்கும் — சரியான நேரத்தில் களையெடுப்பைத் திட்டமிடுங்கள்.</span></li>
+      <li><span class="lang-en"><b>Level the field well</b> so the whole field wets and dries evenly.</span><span class="lang-ta"><b>வயலை நன்கு சமன் செய்யுங்கள்</b> — வயல் முழுவதும் ஒரே சீராக நனைந்து உலரும்.</span></li>
+      <li><span class="lang-en"><b>Rainy season:</b> if rain keeps the field wet, the field will not dry — AWD works best in the dry season or where the field can drain within a few days.</span><span class="lang-ta"><b>மழைக்காலம்:</b> மழையால் வயல் ஈரமாகவே இருந்தால் உலராது — வறண்ட பருவத்திலும், சில நாட்களில் நீர் வடியக்கூடிய வயல்களிலும் AWD சிறப்பாகச் செயல்படும்.</span></li>
+      <li><span class="lang-en"><b>Cracking clay soils:</b> do not let heavy clay dry until deep cracks form — water will be lost down the cracks when you re-irrigate.</span><span class="lang-ta"><b>வெடிக்கும் களிமண்:</b> கனமான களிமண்ணில் ஆழமான வெடிப்புகள் வரும் அளவுக்கு உலர விடாதீர்கள் — மீண்டும் பாசனம் செய்யும்போது நீர் வெடிப்புகள் வழியே வீணாகும்.</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="lang-en">Daily field checklist</span><span class="lang-ta">தினசரி வயல் சரிபார்ப்பு</span></h3>
+    <ul>
+      <li><span class="lang-en">Check both tubes every day.</span><span class="lang-ta">இரண்டு குழாய்களையும் தினமும் பாருங்கள்.</span></li>
+      <li><span class="lang-en">Walk the field — is any part drying faster than the rest?</span><span class="lang-ta">வயலைச் சுற்றிப் பாருங்கள் — ஏதேனும் பகுதி மற்றவற்றைவிட வேகமாக உலர்கிறதா?</span></li>
+      <li><span class="lang-en">At 15 cm below the surface, irrigate back to about 5 cm.</span><span class="lang-ta">15 செ.மீ. கீழே சென்றதும் சுமார் 5 செ.மீ. வரை பாசனம் செய்யுங்கள்.</span></li>
+      <li><span class="lang-en">During flowering, keep 5 cm water all the time.</span><span class="lang-ta">பூக்கும் பருவத்தில் எப்போதும் 5 செ.மீ. நீர் வைத்திருங்கள்.</span></li>
+      <li><span class="lang-en">Note the irrigation dates — next season you will know your field's rhythm.</span><span class="lang-ta">பாசன தேதிகளைக் குறித்து வையுங்கள் — அடுத்த பருவத்தில் உங்கள் வயலின் தாளம் தெரியும்.</span></li>
+    </ul>
+  </div>
+
+  <!-- VIDEOS -->
+  <div class="step-head" id="videos"><div class="step-no">▶</div><h2><span class="lang-en">Watch: AWD videos on YouTube</span><span class="lang-ta">பாருங்கள்: YouTube-ல் AWD வீடியோக்கள்</span></h2></div>
+
+  <div class="media-slot" data-slot="video-innovations"></div>
+  <div class="media-slot" data-slot="video-hindi"></div>
+
+  <div class="card yt-list">
+    <h3><span class="lang-en">More YouTube references</span><span class="lang-ta">மேலும் YouTube இணைப்புகள்</span></h3>
+    <ul>
+      <li><a href="https://www.youtube.com/watch?v=VArztYfLMJ0" target="_blank" rel="noopener">Alternate wetting and drying in rice systems — 10 Innovations (CGIAR)</a></li>
+      <li><a href="https://www.youtube.com/watch?v=VHx0B2QIEgk" target="_blank" rel="noopener">Alternate Wetting and Drying (AWD) Irrigation</a></li>
+      <li><a href="https://www.youtube.com/watch?v=1JEexKtJowM" target="_blank" rel="noopener">Alternate wetting and drying (AWD) — Hindi (IRRI)</a></li>
+      <li><a href="https://www.youtube.com/watch?v=-VHv4XK89SA" target="_blank" rel="noopener">SRI and AWD — System of Rice Intensification &amp; Alternate Wetting and Drying</a></li>
+    </ul>
+    <h3 style="margin-top:1rem"><span class="lang-en">Read more</span><span class="lang-ta">மேலும் படிக்க</span></h3>
+    <ul>
+      <li><a href="https://agritech.tnau.ac.in/agriculture/pdf/csa_pdf/Smart_water_technique_for_rice.pdf" target="_blank" rel="noopener">TNAU Agritech — Smart water technique for rice (PDF)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Alternate_wetting_and_drying" target="_blank" rel="noopener">Wikipedia — Alternate wetting and drying</a></li>
+    </ul>
+  </div>
+
 </main>
 
 <script src="js/template.js?v=20261206a"></script>
+<script src="js/page-media.js?v=20261206b"></script>
+<script src="js/media-slots.js?v=20261206b"></script>
 </body>
 </html>
