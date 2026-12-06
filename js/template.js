@@ -32,19 +32,25 @@ const headerTemplate = `
           </div>
         </li>
         <li class="has-dropdown">
-          <a href="#" class="dropdown-toggle"><span class="lang-en">Organic Fertiliser</span><span class="lang-ta">இயற்கை உரம்</span></a>
+          <a href="#" class="dropdown-toggle"><span class="lang-en">Organic Farming Guide</span><span class="lang-ta">இயற்கை விவசாய வழிகாட்டி</span></a>
           <div class="dropdown-menu">
-            <a href="organic-fertilizer.html"><span class="menu-icon">📘</span><span><span class="lang-en">Overview: organic vs chemical</span><span class="lang-ta">கண்ணோட்டம்: இயற்கை vs ரசாயனம்</span></span></a>
-            <a href="fertilizer-green-manure.html"><span class="menu-icon">🌿</span><span><span class="lang-en">Green manure</span><span class="lang-ta">பசுந்தாள் உரம்</span></span></a>
-            <a href="fertilizer-animal-manure.html"><span class="menu-icon">🐄</span><span><span class="lang-en">Animal manure & byproducts</span><span class="lang-ta">கால்நடை எரு & துணைப் பொருட்கள்</span></span></a>
-            <a href="fertilizer-compost-vermicompost.html"><span class="menu-icon">🪱</span><span><span class="lang-en">Compost & vermicompost</span><span class="lang-ta">மட்கு உரம் & மண்புழு உரம்</span></span></a>
-            <a href="fertilizer-mineral.html"><span class="menu-icon">🪨</span><span><span class="lang-en">Mineral-based fertilizers</span><span class="lang-ta">கனிம அடிப்படை உரங்கள்</span></span></a>
-            <a href="fertilizer-biofertilizers.html"><span class="menu-icon">🦠</span><span><span class="lang-en">Biofertilizers</span><span class="lang-ta">உயிர் உரங்கள்</span></span></a>
+            <a href="crops-water-management.html"><span class="menu-icon">💧</span><span><span class="lang-en">Crops water management</span><span class="lang-ta">பயிர் நீர் மேலாண்மை</span></span></a>
           </div>
         </li>
         <li class="has-dropdown">
-          <a href="#" class="dropdown-toggle"><span class="lang-en">Organic Inputs Guide</span><span class="lang-ta">இயற்கை உள்ளீடு வழிகாட்டி</span></a>
+          <a href="#" class="dropdown-toggle"><span class="lang-en">Organic Fertilizers Guide</span><span class="lang-ta">இயற்கை உர வழிகாட்டி</span></a>
           <div class="dropdown-menu">
+            <a href="organic-fertilizer.html"><span class="menu-icon">📘</span><span><span class="lang-en">Overview: organic vs chemical</span><span class="lang-ta">கண்ணோட்டம்: இயற்கை vs ரசாயனம்</span></span></a>
+            <div class="has-submenu">
+              <a href="#" class="submenu-toggle"><span class="menu-icon">🧺</span><span><span class="lang-en">Bio &amp; Organic Inputs</span><span class="lang-ta">உயிர் &amp; இயற்கை உள்ளீடுகள்</span></span></a>
+              <div class="submenu">
+                <a href="fertilizer-green-manure.html"><span class="menu-icon">🌿</span><span><span class="lang-en">Green manure</span><span class="lang-ta">பசுந்தாள் உரம்</span></span></a>
+                <a href="fertilizer-animal-manure.html"><span class="menu-icon">🐄</span><span><span class="lang-en">Animal manure & byproducts</span><span class="lang-ta">கால்நடை எரு & துணைப் பொருட்கள்</span></span></a>
+                <a href="fertilizer-compost-vermicompost.html"><span class="menu-icon">🪱</span><span><span class="lang-en">Compost & vermicompost</span><span class="lang-ta">மட்கு உரம் & மண்புழு உரம்</span></span></a>
+                <a href="fertilizer-mineral.html"><span class="menu-icon">🪨</span><span><span class="lang-en">Mineral-based fertilizers</span><span class="lang-ta">கனிம அடிப்படை உரங்கள்</span></span></a>
+                <a href="fertilizer-biofertilizers.html"><span class="menu-icon">🦠</span><span><span class="lang-en">Biofertilizers</span><span class="lang-ta">உயிர் உரங்கள்</span></span></a>
+              </div>
+            </div>
             <a href="complete-inputs-guide-new.html"><span class="menu-icon">🌱</span><span><span class="lang-en">Organic fertiliser &amp; pest inputs</span><span class="lang-ta">இயற்கை உரம் &amp; பூச்சி கட்டுப்பாட்டு உள்ளீடுகள்</span></span></a>
             <a href="organic-pest-control.html"><span class="menu-icon">🐛</span><span><span class="lang-en">Organic pest control</span><span class="lang-ta">இயற்கை பூச்சி மேலாண்மை</span></span></a>
           </div>
@@ -160,6 +166,15 @@ function initializeHeaderEvents() {
     }
   });
 
+  // Nested submenu toggle (tap on mobile / touch; hover handles desktop)
+  document.querySelectorAll('.has-submenu > .submenu-toggle').forEach(toggle => {
+    toggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      toggle.parentElement.classList.toggle('open');
+    });
+  });
+
   // Close dropdowns when clicking outside
   document.addEventListener('click', e => {
     if (!e.target.closest('.has-dropdown')) {
@@ -179,7 +194,7 @@ function initializeHeaderEvents() {
   }
 
   // Close nav on link click (mobile)
-  document.querySelectorAll('.nav-links a:not(.dropdown-toggle)').forEach(link => {
+  document.querySelectorAll('.nav-links a:not(.dropdown-toggle):not(.submenu-toggle)').forEach(link => {
     link.addEventListener('click', () => {
       hamburger?.classList.remove('open');
       navLinks?.classList.remove('open');

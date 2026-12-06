@@ -792,6 +792,51 @@ body:not(.tamil) .nav-links a span.lang-en, body.tamil .nav-links a span.lang-ta
 
 .dropdown-menu a .menu-icon { font-size: 1.1rem; }
 
+/* Nested submenu (flyout to the right on desktop) */
+.has-submenu { position: relative; }
+.submenu-toggle::after {
+  content: '▸';
+  margin-left: auto;
+  font-size: 0.8rem;
+  transition: var(--transition);
+}
+.submenu {
+  position: absolute;
+  top: -8px;
+  left: 100%;
+  min-width: 240px;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.14);
+  padding: 8px;
+  margin-left: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-6px);
+  transition: var(--transition);
+  z-index: 210;
+  border-left: 3px solid var(--green-dark);
+}
+/* bridge across the gap so the flyout stays open */
+.submenu::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: -12px;
+  width: 12px;
+}
+.has-submenu:hover > .submenu,
+.has-submenu.open > .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+.has-submenu:hover > .submenu-toggle,
+.has-submenu.open > .submenu-toggle {
+  background: var(--green-pale);
+  color: var(--green-dark);
+}
+
 /* ============================
    PEST CONTROL PAGE
    ============================ */
@@ -1349,6 +1394,23 @@ body:not(.tamil) .nav-links a span.lang-en, body.tamil .nav-links a span.lang-ta
   }
   .has-dropdown.open .dropdown-menu { display: block; }
   .has-dropdown .dropdown-toggle::after { display: inline; }
+
+  /* mobile nested submenu: expand inline */
+  .has-submenu .submenu {
+    position: static;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    border-left: 3px solid var(--green-light);
+    border-radius: 0;
+    margin-left: 16px;
+    padding: 4px 0;
+    display: none;
+  }
+  .has-submenu.open .submenu { display: block; }
+  .has-submenu .submenu::before { display: none; }
+  .has-submenu.open > .submenu-toggle::after { transform: rotate(90deg); }
 
   .summary-grid { grid-template-columns: repeat(2, 1fr); }
   .ratio-box { grid-template-columns: 1fr; }
