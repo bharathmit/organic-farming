@@ -44,11 +44,23 @@
     .pick-lbl { font-size: 0.8rem; color: #888; margin-bottom: 0.25rem; }
     .pick-val { font-weight: 600; color: #2d6a4f; }
     .bot { font-style: italic; color: #777; font-weight: 400; font-size: 0.88rem; }
+    /* Media slots (filled from js/page-media.js) */
+    .media-slot { margin: 1rem 0 1.2rem; max-width: 820px; }
+    .media-fig { margin: 0; background: #fff; border: 1px solid #e4e4e4; border-radius: 12px; overflow: hidden; }
+    .media-fig img { display: block; width: 100%; height: auto; max-height: 440px; object-fit: cover; background: #f3f3f3; }
+    .media-fig.media-contain img { max-height: none; object-fit: contain; background: #fbfaf6; }
+    .media-fig figcaption { font-size: 0.86rem; color: #555; padding: 0.6rem 0.9rem; line-height: 1.5; }
+    .media-credit { display: block; color: #999; font-size: 0.75rem; margin-top: 2px; }
+    .media-credit a { color: #999; }
+    .media-video-btn { display: flex; align-items: center; gap: 6px; margin: 0 0.9rem 0.9rem; padding: 0.55rem 1rem; border: 0; border-radius: 22px; background: #c4302b; color: #fff; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .media-video-btn:hover { background: #a52722; }
+    .media-video { position: relative; padding-top: 56.25%; }
+    .media-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   </style>
 </head>
 <body>
 
-<main class="container">
+<main class="container" data-media-page="fertilizer-green-manure">
   <div class="crumb"><a href="organic-fertilizer.html"><span class="lang-en">Organic Fertilizers Guide</span><span class="lang-ta">இயற்கை உர வழிகாட்டி</span></a> › <span class="lang-en">Bio &amp; Organic Inputs</span><span class="lang-ta">உயிர் &amp; இயற்கை உள்ளீடுகள்</span></div>
   <h1><span class="lang-en">Green manure</span><span class="lang-ta">பசுந்தாள் உரம்</span></h1>
 
@@ -238,12 +250,96 @@
     </div>
   </div>
 
-  <!-- 7. QUICK PICKS -->
-  <div class="section-title"><span class="lang-en">7. Quick reference</span><span class="lang-ta">7. விரைவுக் குறிப்பு</span></div>
+  <!-- 7. MULTI-GRAIN COVER CROPPING -->
+  <div class="section-title" id="multi-grain"><span class="lang-en">7. Multi-grain cover cropping (Pala thaniya vithaippu)</span><span class="lang-ta">7. பலதானிய விதைப்பு</span></div>
+  <div class="card">
+    <p>
+      <span class="lang-en">Instead of a single green manure crop, sow a mix of <b>20 seeds from five groups</b> together. The different root depths, leaf types and growth habits cover the whole field and feed the soil far more evenly than one crop can. This is a core practice in natural farming before the main crop.</span>
+      <span class="lang-ta">ஒரே ஒரு பசுந்தாள் பயிருக்குப் பதிலாக, <b>ஐந்து வகைகளைச் சேர்ந்த 20 விதைகளைக்</b> கலந்து ஒன்றாக விதைக்கவும். வெவ்வேறு வேர் ஆழம், இலை வகை, வளர்ச்சி முறை கொண்ட பயிர்கள் வயல் முழுவதையும் மூடி, ஒரே பயிரைவிட மண்ணுக்குச் சீராக ஊட்டம் தருகின்றன. முக்கியப் பயிருக்கு முன் இயற்கை விவசாயத்தில் இது ஒரு அடிப்படை நடைமுறை.</span>
+    </p>
+  </div>
+
+  <div class="media-slot" data-slot="multi-grain"></div>
+
+  <div class="card">
+    <h3><span class="lang-en">Seed mix — 4 seeds from each group</span><span class="lang-ta">விதைக் கலவை — ஒவ்வொரு வகையிலும் 4 விதைகள்</span></h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr>
+          <th><span class="lang-en">Group</span><span class="lang-ta">வகை</span></th>
+          <th><span class="lang-en">Recommended seeds</span><span class="lang-ta">பரிந்துரைக்கப்படும் விதைகள்</span></th>
+        </tr>
+        <tr>
+          <td><span class="lang-en">Pulses</span><span class="lang-ta">பயறு வகைகள்</span></td>
+          <td><span class="lang-en">Black gram, Green gram, Chickpea, Cowpea</span><span class="lang-ta">உளுந்து, பாசிப்பயறு, கொண்டைக்கடலை, தட்டைப்பயறு</span></td>
+        </tr>
+        <tr>
+          <td><span class="lang-en">Cereals (millets)</span><span class="lang-ta">தானியங்கள் (சிறுதானியங்கள்)</span></td>
+          <td><span class="lang-en">Sorghum, Pearl millet, Finger millet, Foxtail millet</span><span class="lang-ta">சோளம், கம்பு, கேழ்வரகு, தினை</span></td>
+        </tr>
+        <tr>
+          <td><span class="lang-en">Oilseeds</span><span class="lang-ta">எண்ணெய் வித்துக்கள்</span></td>
+          <td><span class="lang-en">Groundnut, Sesame, Castor, Sunflower</span><span class="lang-ta">நிலக்கடலை, எள், ஆமணக்கு, சூரியகாந்தி</span></td>
+        </tr>
+        <tr>
+          <td><span class="lang-en">Green manure crops</span><span class="lang-ta">பசுந்தாள் உரப் பயிர்கள்</span></td>
+          <td><span class="lang-en">Dhaincha (Thakkaipoondu), Sunnhemp, Kolinji, Naripayir</span><span class="lang-ta">தக்கைப்பூண்டு, சணப்பு, கொளுஞ்சி, நரிப்பயறு</span></td>
+        </tr>
+        <tr>
+          <td><span class="lang-en">Spices</span><span class="lang-ta">வாசனைப் பயிர்கள்</span></td>
+          <td><span class="lang-en">Coriander, Fenugreek, Cumin, Mustard</span><span class="lang-ta">கொத்தமல்லி, வெந்தயம், சீரகம், கடுகு</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="pick-list">
+    <div class="pick"><div class="pick-lbl"><span class="lang-en">Seed rate (mixed seeds)</span><span class="lang-ta">விதை அளவு (கலப்பு விதை)</span></div><div class="pick-val"><span class="lang-en">100 kg per acre</span><span class="lang-ta">ஏக்கருக்கு 100 கிலோ</span></div></div>
+    <div class="pick"><div class="pick-lbl"><span class="lang-en">Usual practice</span><span class="lang-ta">வழக்கமான முறை</span></div><div class="pick-val"><span class="lang-en">25–40 kg per acre</span><span class="lang-ta">ஏக்கருக்கு 25–40 கிலோ</span></div></div>
+    <div class="pick"><div class="pick-lbl"><span class="lang-en">Incorporate into soil at</span><span class="lang-ta">மண்ணில் மடக்கி உழும் நேரம்</span></div><div class="pick-val"><span class="lang-en">About 30 days after sowing</span><span class="lang-ta">விதைத்த சுமார் 30 நாளில்</span></div></div>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <h3><span class="lang-en">Why sow it this dense</span><span class="lang-ta">ஏன் இவ்வளவு அடர்த்தியாக விதைக்க வேண்டும்</span></h3>
+    <ul>
+      <li><span class="lang-en">Dense vegetation covers the entire field.</span><span class="lang-ta">அடர்ந்த பசுமை வயல் முழுவதையும் மூடுகிறது.</span></li>
+      <li><span class="lang-en">Roots and residues feed beneficial soil microorganisms.</span><span class="lang-ta">வேர்களும் எச்சங்களும் நன்மை செய்யும் மண் நுண்ணுயிர்களுக்கு உணவாகின்றன.</span></li>
+      <li><span class="lang-en">Soil organic matter increases.</span><span class="lang-ta">மண்ணின் கரிமப் பொருள் அதிகரிக்கிறது.</span></li>
+      <li><span class="lang-en">Weeds are shaded out before they can establish.</span><span class="lang-ta">களைகள் வளரும் முன்பே நிழலால் அடக்கப்படுகின்றன.</span></li>
+      <li><span class="lang-en">The green biomass is ploughed back as natural manure.</span><span class="lang-ta">பசுந்தாள் மீண்டும் மண்ணில் மடக்கப்பட்டு இயற்கை உரமாகிறது.</span></li>
+    </ul>
+    <div class="note">
+      <span class="lang-en">⏱ <b>Key step:</b> incorporate the mixed crop into the soil at about <b>30 days</b> after sowing, while every plant in the mix is young and tender. This is earlier than the 45–60 days used for a single Dhaincha or Sunnhemp crop.</span>
+      <span class="lang-ta">⏱ <b>முக்கியப் படி:</b> கலப்புப் பயிரை விதைத்த சுமார் <b>30 நாளில்</b>, எல்லாச் செடிகளும் இளசாக இருக்கும்போதே மண்ணில் மடக்கி உழவும். தனி தக்கைப்பூண்டு அல்லது சணப்புக்கான 45–60 நாட்களைவிட இது முன்னதாகும்.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="lang-en">Major benefits</span><span class="lang-ta">முக்கிய நன்மைகள்</span></h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr>
+          <th><span class="lang-en">Benefit</span><span class="lang-ta">நன்மை</span></th>
+          <th><span class="lang-en">How it helps</span><span class="lang-ta">எப்படி உதவுகிறது</span></th>
+        </tr>
+        <tr><td><span class="lang-en">Soil fertility</span><span class="lang-ta">மண் வளம்</span></td><td><span class="lang-en">Adds organic biomass to the soil</span><span class="lang-ta">மண்ணில் கரிமப் பசுந்தாளைச் சேர்க்கிறது</span></td></tr>
+        <tr><td><span class="lang-en">Microbial activity</span><span class="lang-ta">நுண்ணுயிர் செயல்பாடு</span></td><td><span class="lang-en">Provides food for beneficial microorganisms</span><span class="lang-ta">நன்மை செய்யும் நுண்ணுயிர்களுக்கு உணவளிக்கிறது</span></td></tr>
+        <tr><td><span class="lang-en">Weed control</span><span class="lang-ta">களைக் கட்டுப்பாடு</span></td><td><span class="lang-en">Dense growth suppresses weed germination and growth</span><span class="lang-ta">அடர்ந்த வளர்ச்சி களை முளைப்பையும் வளர்ச்சியையும் அடக்குகிறது</span></td></tr>
+        <tr><td><span class="lang-en">Organic matter</span><span class="lang-ta">கரிமப் பொருள்</span></td><td><span class="lang-en">Raises soil organic matter</span><span class="lang-ta">மண்ணின் கரிமப் பொருளை உயர்த்துகிறது</span></td></tr>
+        <tr><td><span class="lang-en">Nutrient cycling</span><span class="lang-ta">சத்து மறுசுழற்சி</span></td><td><span class="lang-en">Recycles nutrients through plant biomass</span><span class="lang-ta">தாவரப் பசுந்தாள் வழியாகச் சத்துக்களை மறுசுழற்சி செய்கிறது</span></td></tr>
+        <tr><td><span class="lang-en">Lower input cost</span><span class="lang-ta">குறைந்த இடுபொருள் செலவு</span></td><td><span class="lang-en">Reduces dependence on bought organic manure and other inputs</span><span class="lang-ta">வாங்கும் இயற்கை உரம் மற்றும் பிற இடுபொருட்களின் தேவையைக் குறைக்கிறது</span></td></tr>
+        <tr><td><span class="lang-en">Crop productivity</span><span class="lang-ta">பயிர் உற்பத்தித்திறன்</span></td><td><span class="lang-en">Supports healthier crop growth and can improve yields</span><span class="lang-ta">ஆரோக்கியமான பயிர் வளர்ச்சிக்கு உதவி, மகசூலை உயர்த்தக்கூடும்</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 8. QUICK PICKS -->
+  <div class="section-title"><span class="lang-en">8. Quick reference</span><span class="lang-ta">8. விரைவுக் குறிப்பு</span></div>
   <div class="pick-list">
     <div class="pick"><div class="pick-lbl"><span class="lang-en">Before paddy / wet or saline land</span><span class="lang-ta">நெல்லுக்கு முன் / ஈர அல்லது உவர் நிலம்</span></div><div class="pick-val"><span class="lang-en">Dhaincha (Thakkaipoondu)</span><span class="lang-ta">தக்கைப்பூண்டு</span></div></div>
     <div class="pick"><div class="pick-lbl"><span class="lang-en">Before upland crops / well-drained land</span><span class="lang-ta">மேட்டுப் பயிர்களுக்கு முன் / வடிகால் நிலம்</span></div><div class="pick-val"><span class="lang-en">Sunnhemp (Sanapai)</span><span class="lang-ta">சணப்பு</span></div></div>
     <div class="pick"><div class="pick-lbl"><span class="lang-en">Plough in at</span><span class="lang-ta">மடக்கி உழும் நேரம்</span></div><div class="pick-val"><span class="lang-en">45–60 days, first flowers</span><span class="lang-ta">45–60 நாட்கள், முதல் பூ</span></div></div>
+    <div class="pick"><div class="pick-lbl"><span class="lang-en">Multi-grain mix (20 seeds)</span><span class="lang-ta">பலதானிய கலவை (20 விதைகள்)</span></div><div class="pick-val"><span class="lang-en">100 kg/acre, plough in at ~30 days</span><span class="lang-ta">ஏக்கருக்கு 100 கிலோ, ~30 நாளில் மடக்கவும்</span></div></div>
   </div>
   <div class="warn">
     <span class="lang-en">Figures are typical values from Tamil Nadu agricultural guidance (TNAU Agritech Portal). Actual biomass and nitrogen vary with soil, season and crop stand.</span>
@@ -252,5 +348,7 @@
 </main>
 
 <script src="js/template.js?v=20261206a"></script>
+<script src="js/page-media.js?v=20261212a"></script>
+<script src="js/media-slots.js?v=20261212a"></script>
 </body>
 </html>

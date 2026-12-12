@@ -176,11 +176,26 @@ window.PAGE_MEDIA = {
       video_label_en: "Watch: AWD in Hindi",
       video_label_ta: "வீடியோ: AWD (ஹிந்தி)"
     }
+  },
+
+  /* ============ fertilizer-green-manure.html ============ */
+  "fertilizer-green-manure": {
+
+    "multi-grain": {
+      img: "images/multigrain-cover-crop-seeds.jpg",
+      fit: "contain",
+      alt_en: "Chart: 20 seeds for multi-grain cover cropping in five groups — pulses, cereals, oilseeds, green manure crops and spices — 100 kg per acre",
+      caption_en: "Multi-grain cover cropping: 20 seeds in five groups, sown at 100 kg per acre.",
+      caption_ta: "பலதானிய விதைப்பு: ஐந்து வகைகளில் 20 விதைகள், ஏக்கருக்கு 100 கிலோ.",
+      youtube: "https://youtu.be/A8hNCevSTOE",
+      video_label_en: "Watch: multi-grain sowing",
+      video_label_ta: "வீடியோ: பலதானிய விதைப்பு"
+    }
   }
 
   /* Add other pages below, e.g.
   ,
-  "fertilizer-green-manure": {
+  "page-file-name": {
     "hero": { img: "", caption_en: "", caption_ta: "", youtube: "" }
   }
   */
