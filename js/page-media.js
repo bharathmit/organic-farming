@@ -97,16 +97,46 @@ window.PAGE_MEDIA = {
       youtube: ""
     },
 
-    "seed-mix": {
-      img: "https://commons.wikimedia.org/wiki/Special:FilePath/Cereals_and_Millet_at_a_Bazaar_in_Nizampet_01.jpg?width=900",
-      alt_en: "Heaps of millets, cereals and pulses",
-      caption_en: "Millets, cereals and pulses — the base of the multi-grain seed mix.",
-      caption_ta: "சிறுதானியங்கள், தானியங்கள், பயறு வகைகள் — பல தானிய விதைக் கலவையின் அடிப்படை.",
-      credit: "Wikimedia Commons",
-      credit_url: "https://commons.wikimedia.org/wiki/File:Cereals_and_Millet_at_a_Bazaar_in_Nizampet_01.jpg",
-      youtube: "",
-      video_label_en: "Watch: multi-grain sowing (pala thaniya vithaippu)",
-      video_label_ta: "வீடியோ: பல தானிய விதைப்பு"
+    "progress": {
+      img: "https://commons.wikimedia.org/wiki/Special:FilePath/Douglas_County,_SD,_Soil_Structure_on_April_27,_2015_(17207379368).jpg",
+      alt_en: "Crumbly soil structure with earthworms and root channels",
+      caption_en: "Signs of recovery: crumbly soil, root channels and earthworms.",
+      caption_ta: "மீட்சியின் அறிகுறிகள்: பொலபொலப்பான மண், வேர்த் துளைகள், மண்புழுக்கள்.",
+      credit: "USDA NRCS / Wikimedia Commons",
+      credit_url: "https://commons.wikimedia.org/wiki/File:Douglas_County,_SD,_Soil_Structure_on_April_27,_2015_(17207379368).jpg",
+      youtube: ""
+    }
+  }
+
+  ,
+
+  /* ============ crops-water-management.html ============ */
+  "crops-water-management": {
+
+    "hero": {
+      img: "images/awd-paddy-infographic.jpg",
+      fit: "contain",
+      alt_en: "Infographic: Alternate Wetting and Drying (AWD) in rice — how it works, water tube design, installation, how to read the tube, crop stage timeline",
+      caption_en: "Alternate Wetting and Drying (AWD) in rice — save water, reduce methane, get stronger rice.",
+      caption_ta: "நெல்லில் மாற்று நனைத்தல் & உலர்த்துதல் (AWD) — நீர் சேமிப்பு, குறைந்த மீத்தேன், வலுவான நெல்.",
+      youtube: "https://www.youtube.com/watch?v=1JEexKtJowM",
+      video_label_en: "Watch: AWD in Hindi",
+      video_label_ta: "வீடியோ: AWD (ஹிந்தி)"
+    }
+  },
+
+  /* ============ fertilizer-green-manure.html ============ */
+  "fertilizer-green-manure": {
+
+    "multi-grain": {
+      img: "images/multigrain-cover-crop-seeds.jpg",
+      fit: "contain",
+      alt_en: "Chart: 20 seeds for multi-grain cover cropping in five groups — pulses, cereals, oilseeds, green manure crops and spices — 100 kg per acre",
+      caption_en: "Multi-grain cover cropping: 20 seeds in five groups, sown at 100 kg per acre.",
+      caption_ta: "பலதானிய விதைப்பு: ஐந்து வகைகளில் 20 விதைகள், ஏக்கருக்கு 100 கிலோ.",
+      youtube: "https://youtu.be/A8hNCevSTOE",
+      video_label_en: "Watch: multi-grain sowing",
+      video_label_ta: "வீடியோ: பலதானிய விதைப்பு"
     },
 
     "green-manure": {
@@ -148,48 +178,6 @@ window.PAGE_MEDIA = {
       credit: "Wikimedia Commons",
       credit_url: "https://commons.wikimedia.org/wiki/File:Rodale_Farm_Garden_Mulched_with_Straw.JPG",
       youtube: ""
-    },
-
-    "progress": {
-      img: "https://commons.wikimedia.org/wiki/Special:FilePath/Douglas_County,_SD,_Soil_Structure_on_April_27,_2015_(17207379368).jpg",
-      alt_en: "Crumbly soil structure with earthworms and root channels",
-      caption_en: "Signs of recovery: crumbly soil, root channels and earthworms.",
-      caption_ta: "மீட்சியின் அறிகுறிகள்: பொலபொலப்பான மண், வேர்த் துளைகள், மண்புழுக்கள்.",
-      credit: "USDA NRCS / Wikimedia Commons",
-      credit_url: "https://commons.wikimedia.org/wiki/File:Douglas_County,_SD,_Soil_Structure_on_April_27,_2015_(17207379368).jpg",
-      youtube: ""
-    }
-  }
-
-  ,
-
-  /* ============ crops-water-management.html ============ */
-  "crops-water-management": {
-
-    "hero": {
-      img: "images/awd-paddy-infographic.jpg",
-      fit: "contain",
-      alt_en: "Infographic: Alternate Wetting and Drying (AWD) in rice — how it works, water tube design, installation, how to read the tube, crop stage timeline",
-      caption_en: "Alternate Wetting and Drying (AWD) in rice — save water, reduce methane, get stronger rice.",
-      caption_ta: "நெல்லில் மாற்று நனைத்தல் & உலர்த்துதல் (AWD) — நீர் சேமிப்பு, குறைந்த மீத்தேன், வலுவான நெல்.",
-      youtube: "https://www.youtube.com/watch?v=1JEexKtJowM",
-      video_label_en: "Watch: AWD in Hindi",
-      video_label_ta: "வீடியோ: AWD (ஹிந்தி)"
-    }
-  },
-
-  /* ============ fertilizer-green-manure.html ============ */
-  "fertilizer-green-manure": {
-
-    "multi-grain": {
-      img: "images/multigrain-cover-crop-seeds.jpg",
-      fit: "contain",
-      alt_en: "Chart: 20 seeds for multi-grain cover cropping in five groups — pulses, cereals, oilseeds, green manure crops and spices — 100 kg per acre",
-      caption_en: "Multi-grain cover cropping: 20 seeds in five groups, sown at 100 kg per acre.",
-      caption_ta: "பலதானிய விதைப்பு: ஐந்து வகைகளில் 20 விதைகள், ஏக்கருக்கு 100 கிலோ.",
-      youtube: "https://youtu.be/A8hNCevSTOE",
-      video_label_en: "Watch: multi-grain sowing",
-      video_label_ta: "வீடியோ: பலதானிய விதைப்பு"
     }
   }
 
