@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Paddy cultivation guide | Integrated Organic Farm Guide</title>
+  <title>Paddy cultivation guide — stage-wise organic paddy | Integrated Organic Farm Guide</title>
   <link rel="stylesheet" href="css/style.css?v=20261206a" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
   <style>
@@ -12,34 +12,541 @@
     body:not(.tamil) main span.lang-en, body.tamil main span.lang-ta { display: inline; }
     .crumb { font-size: 0.85rem; color: #888; margin-bottom: 0.4rem; }
     h1 { font-size: 1.8rem; font-weight: 600; margin-bottom: 0.6rem; }
-    .sub { font-size: 1rem; color: #555; line-height: 1.7; margin-bottom: 1.5rem; max-width: 760px; }
-    .soon { display: inline-block; font-size: 0.8rem; padding: 4px 12px; border-radius: 20px; background: #fce8d1; color: #854F0B; font-weight: 500; margin-bottom: 1rem; }
-    .plan-box { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 1.2rem 1.4rem; max-width: 760px; }
-    .plan-box h2 { font-size: 1.05rem; margin-bottom: 0.6rem; }
-    .plan-box li { margin: 0 0 0.45rem 1.1rem; line-height: 1.5; color: #333; }
+    .sub { font-size: 1rem; color: #555; line-height: 1.7; margin-bottom: 1.2rem; max-width: 860px; }
+    .lnk { color: #1D9E75; font-weight: 600; }
+    .wrap { max-width: 900px; }
 
+    /* Quick facts */
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 1.4rem; }
+    .fact { background: #f5f5f5; border-radius: 10px; padding: 0.8rem 1rem; }
+    .fact b { display: block; font-size: 0.8rem; color: #888; font-weight: 500; margin-bottom: 0.25rem; }
+    .fact span { font-weight: 600; color: #2d6a4f; line-height: 1.4; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 6px; border-bottom: 2px solid #e3e3e3; margin-bottom: 1.2rem; flex-wrap: wrap; }
+    .tab-btn { border: 0; background: none; padding: 0.7rem 1.1rem; font-size: 1rem; font-weight: 600; color: #777; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; font-family: inherit; }
+    .tab-btn.active { color: #2d6a4f; border-bottom-color: #2d6a4f; }
+    .tab-panel[hidden] { display: none; }
+
+    /* Stage accordion */
+    .acc-tools { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 0.6rem; }
+    .acc-tools button { border: 1px solid #cfe3d3; background: #fff; color: #2d6a4f; border-radius: 18px; padding: 0.35rem 0.9rem; font-size: 0.85rem; cursor: pointer; font-family: inherit; }
+    .acc-tools button:hover { background: #e8f5e9; }
+    .stage-panel { background: #fff; border: 1px solid #ddd; border-radius: 12px; margin-bottom: 0.7rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); scroll-margin-top: 100px; }
+    .stage-panel summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 0.9rem 1.1rem; cursor: pointer; }
+    .stage-panel summary::-webkit-details-marker { display: none; }
+    .stage-panel summary::after { content: "▾"; margin-left: auto; font-size: 1.1rem; color: #888; transition: transform 0.2s; }
+    .stage-panel[open] summary::after { transform: rotate(180deg); }
+    .stage-panel[open] summary { border-bottom: 1px solid #eee; }
+    .st-no { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .st-txt { display: flex; flex-direction: column; }
+    .st-title { font-size: 1.08rem; font-weight: 600; color: #1f3d2b; }
+    .st-days { font-size: 0.85rem; color: #888; margin-top: 2px; }
+    .st-body { padding: 0.9rem 1.3rem 1.2rem; }
+    .st-sum { color: #444; line-height: 1.6; margin-bottom: 0.4rem; font-weight: 500; }
+    .st-body h3 { font-size: 1rem; color: #2d6a4f; margin: 1rem 0 0.45rem; }
+    .st-body li { margin: 0 0 0.45rem 1.2rem; line-height: 1.55; color: #333; }
+    .note { font-size: 0.9rem; color: #2e6b27; background: #e8f5e9; border-radius: 8px; padding: 10px 12px; margin-top: 1rem; line-height: 1.55; }
+
+    /* Calendar roadmap */
+    .gantt { --glbl: 190px; position: relative; background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 1rem 1.1rem 0.6rem; margin-bottom: 1.2rem; }
+    .gantt-row { display: grid; grid-template-columns: var(--glbl) 1fr; align-items: center; min-height: 30px; }
+    .g-label { font-size: 0.86rem; color: #333; text-decoration: none; padding-right: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    a.g-label:hover { color: #2d6a4f; text-decoration: underline; }
+    .g-track { position: relative; height: 14px; background: #f3f3f3; border-radius: 7px; }
+    .g-bar { position: absolute; top: 0; bottom: 0; border-radius: 7px; }
+    .g-axis .g-track { background: none; height: 22px; }
+    .g-ticks span { position: absolute; transform: translateX(-50%); font-size: 0.72rem; color: #888; top: 4px; }
+    .g-zero { position: absolute; top: 0.8rem; bottom: 1.8rem; width: 0; border-left: 2px dashed #2d6a4f; pointer-events: none; }
+    .g-legend { font-size: 0.8rem; color: #777; margin-top: 0.2rem; }
+    .cal-card { background: #fff; border: 1px solid #ddd; border-left: 6px solid #2d6a4f; border-radius: 12px; padding: 0.9rem 1.2rem 1rem; margin-bottom: 0.8rem; scroll-margin-top: 100px; }
+    .cal-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 0.6rem; }
+    .cal-head h3 { font-size: 1.05rem; margin: 0; color: #1f3d2b; }
+    .cal-day { color: #fff; font-size: 0.78rem; font-weight: 600; padding: 3px 10px; border-radius: 12px; }
+    .cal-open { margin-left: auto; font-size: 0.85rem; color: #1D9E75; font-weight: 600; text-decoration: none; }
+    .cal-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .cal-col { background: #f7f9f7; border-radius: 10px; padding: 0.7rem 0.9rem; }
+    .cal-col.prep { background: #fdf6e9; }
+    .cal-col h4 { font-size: 0.9rem; margin: 0 0 0.4rem; color: #444; }
+    .cal-col li { margin: 0 0 0.35rem 1.1rem; font-size: 0.92rem; line-height: 1.5; color: #333; }
+    @media(max-width: 768px) {
+      .gantt { --glbl: 120px; padding: 0.8rem; }
+      .g-label { font-size: 0.75rem; }
+      .cal-cols { grid-template-columns: 1fr; }
+      .cal-open { margin-left: 0; }
+    }
+
+    /* Media slots (filled from js/page-media.js) */
+    .media-slot { margin: 0.8rem 0 0.6rem; max-width: 820px; }
+    .media-fig { margin: 0; background: #fff; border: 1px solid #e4e4e4; border-radius: 12px; overflow: hidden; }
+    .media-fig img { display: block; width: 100%; height: auto; max-height: 340px; object-fit: cover; background: #f3f3f3; }
+    .media-fig.media-contain img { max-height: none; object-fit: contain; background: #fbfaf6; }
+    .media-fig figcaption { font-size: 0.86rem; color: #555; padding: 0.6rem 0.9rem; line-height: 1.5; }
+    .media-credit { display: block; color: #999; font-size: 0.75rem; margin-top: 2px; }
+    .media-credit a { color: #999; }
+    .media-video-btn { display: flex; align-items: center; gap: 6px; margin: 0 0.9rem 0.9rem; padding: 0.55rem 1rem; border: 0; border-radius: 22px; background: #c4302b; color: #fff; font-size: 0.9rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .media-video-btn:hover { background: #a52722; }
+    .media-video { position: relative; padding-top: 56.25%; }
+    .media-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   </style>
 </head>
 <body>
 
-<main class="container">
+<main class="container" data-media-page="paddy-cultivation-guide">
+ <div class="wrap">
   <div class="crumb"><span class="lang-en">Crop Solution Guide › Paddy</span><span class="lang-ta">பயிர் தீர்வு வழிகாட்டி › நெல்</span></div>
   <h1><span class="lang-en">Paddy cultivation guide</span><span class="lang-ta">நெல் சாகுபடி வழிகாட்டி</span></h1>
-  <span class="soon"><span class="lang-en">Guide coming soon</span><span class="lang-ta">வழிகாட்டி விரைவில்</span></span>
-  <p class="sub"><span class="lang-en">Organic paddy from field preparation to harvest — varieties, nursery, transplanting, weeding and harvest timing.</span><span class="lang-ta">வயல் தயாரிப்பு முதல் அறுவடை வரை இயற்கை நெல் சாகுபடி — ரகங்கள், நாற்றங்கால், நடவு, களையெடுப்பு, அறுவடை நேரம்.</span></p>
-  <div class="plan-box">
-    <h2><span class="lang-en">This page will cover</span><span class="lang-ta">இந்தப் பக்கத்தில் இடம்பெறுவது</span></h2>
-    <ul>
-      <li><span class="lang-en">Season and variety selection (traditional & improved)</span><span class="lang-ta">பருவம் & ரகத் தேர்வு (பாரம்பரிய & மேம்படுத்தப்பட்ட)</span></li>
-      <li><span class="lang-en">Seed treatment and nursery raising</span><span class="lang-ta">விதை நேர்த்தி & நாற்றங்கால் அமைத்தல்</span></li>
-      <li><span class="lang-en">Field preparation, puddling and transplanting (SRI / normal)</span><span class="lang-ta">வயல் தயாரிப்பு, சேறு கலக்குதல் & நடவு (SRI / சாதாரண)</span></li>
-      <li><span class="lang-en">Weed control without herbicides</span><span class="lang-ta">களைக்கொல்லி இல்லாமல் களை கட்டுப்பாடு</span></li>
-      <li><span class="lang-en">Harvest, drying and storage</span><span class="lang-ta">அறுவடை, உலர்த்துதல் & சேமிப்பு</span></li>
-    </ul>
+  <p class="sub"><span class="lang-en">Organic paddy from land preparation to harvest, stage by stage. Day 0 is the transplanting day; negative days are before it. Input quantities per acre are on <a href="paddy-crop-plan.html" class="lnk">Paddy crop nutrition</a>, and pest and disease remedies on <a href="paddy-pests-diseases.html" class="lnk">Paddy pests &amp; diseases</a>.</span><span class="lang-ta">நிலம் தயாரிப்பு முதல் அறுவடை வரை இயற்கை நெல் சாகுபடி, நிலை வாரியாக. நாள் 0 என்பது நடவு நாள்; எதிர்மறை நாட்கள் அதற்கு முன். ஏக்கருக்கான உள்ளீட்டு அளவுகள் <a href="paddy-crop-plan.html" class="lnk">நெல் பயிர் ஊட்டச்சத்து</a> பக்கத்திலும், பூச்சி & நோய்த் தீர்வுகள் <a href="paddy-pests-diseases.html" class="lnk">நெல் பூச்சிகள் &amp; நோய்கள்</a> பக்கத்திலும் உள்ளன.</span></p>
+
+  <div class="facts">
+    <div class="fact"><b><span class="lang-en">Best season</span><span class="lang-ta">சிறந்த பருவம்</span></b><span><span class="lang-en">Kharif (main); also Rabi / summer with water</span><span class="lang-ta">குறுவை / சம்பா (முதன்மை); நீர் இருந்தால் நவரை / கோடை</span></span></div>
+    <div class="fact"><b><span class="lang-en">Soil</span><span class="lang-ta">மண்</span></b><span><span class="lang-en">Clay loam / loam, pH 5.5–7.5, good water holding</span><span class="lang-ta">களிமண் கலந்த வண்டல் / வண்டல், pH 5.5–7.5, நல்ல நீர் தேக்கம்</span></span></div>
+    <div class="fact"><b><span class="lang-en">Temperature</span><span class="lang-ta">வெப்பநிலை</span></b><span><span class="lang-en">Growth 25–32°C · flowering 22–28°C</span><span class="lang-ta">வளர்ச்சி 25–32°C · பூத்தல் 22–28°C</span></span></div>
+    <div class="fact"><b><span class="lang-en">Duration on this page</span><span class="lang-ta">இந்தப் பக்கக் கால அளவு</span></b><span><span class="lang-en">Medium variety, ~125–135 days incl. 25-day nursery</span><span class="lang-ta">மத்திய கால ரகம், 25 நாள் நாற்றங்கால் உட்பட ~125–135 நாள்</span></span></div>
   </div>
-  <p class="sub" style="margin-top:1.2rem"><span class="lang-en">Related: <a href="paddy-crop-plan.html" style="color:#1D9E75;font-weight:600">Paddy crop nutrition</a> · <a href="crops-water-management.html" style="color:#1D9E75;font-weight:600">Crops water management</a> · <a href="paddy-pests-diseases.html" style="color:#1D9E75;font-weight:600">Paddy pests &amp; diseases</a></span><span class="lang-ta">தொடர்புடையவை: <a href="paddy-crop-plan.html" style="color:#1D9E75;font-weight:600">நெல் பயிர் ஊட்டச்சத்து</a> · <a href="crops-water-management.html" style="color:#1D9E75;font-weight:600">பயிர் நீர் மேலாண்மை</a> · <a href="paddy-pests-diseases.html" style="color:#1D9E75;font-weight:600">நெல் பூச்சிகள் &amp; நோய்கள்</a></span></p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" role="tab" data-tab="stages" aria-selected="true">📋 <span class="lang-en">Stage-wise guide</span><span class="lang-ta">நிலை வாரியான வழிகாட்டி</span></button>
+    <button class="tab-btn" role="tab" data-tab="calendar" aria-selected="false">📅 <span class="lang-en">Calendar roadmap</span><span class="lang-ta">நாள்காட்டி வழித்தடம்</span></button>
+  </div>
+
+  <section class="tab-panel" id="tab-stages" role="tabpanel">
+    <div class="acc-tools">
+      <button type="button" data-acc="open"><span class="lang-en">Expand all</span><span class="lang-ta">அனைத்தையும் திற</span></button>
+      <button type="button" data-acc="close"><span class="lang-en">Collapse all</span><span class="lang-ta">அனைத்தையும் மூடு</span></button>
+    </div>
+    <details class="stage-panel" id="stage-land-prep" open>
+      <summary>
+        <span class="st-no" style="background:#8d6e63">1</span>
+        <span class="st-txt"><span class="st-title">🚜 <span class="lang-en">Land preparation</span><span class="lang-ta">நிலம் தயாரிப்பு</span></span><span class="st-days"><span class="lang-en">Day −45 to −1 (before transplanting)</span><span class="lang-ta">நாள் −45 முதல் −1 வரை (நடவுக்கு முன்)</span></span></span>
+      </summary>
+      <div class="st-body">
+        <p class="st-sum"><span class="lang-en">Build soil organic matter, level the field and hold water before planting.</span><span class="lang-ta">நடவுக்கு முன் மண்ணின் கரிமச் சத்தைப் பெருக்கி, வயலைச் சமன் செய்து, நீர் தேக்க வசதி செய்தல்.</span></p>
+        <div class="media-slot" data-slot="land-prep"></div>
+        <h3><span class="lang-en">Field work</span><span class="lang-ta">வயல் வேலை</span></h3>
+        <ul>
+          <li><span class="lang-en">Clear weeds and previous crop stubble; test the soil once every 2–3 years.</span><span class="lang-ta">களைகள், முந்தைய பயிர்த் தாள்களை அகற்றவும்; 2–3 ஆண்டுக்கு ஒருமுறை மண் பரிசோதனை செய்யவும்.</span></li>
+          <li><span class="lang-en">Sow green manure (Daincha / Sunhemp) 45 days before transplanting and plough it in at flowering.</span><span class="lang-ta">நடவுக்கு 45 நாள் முன் பசுந்தாள் உரப் பயிர் (தக்கைப்பூண்டு / சணப்பு) விதைத்து, பூக்கும் போது உழுது மடக்கவும்.</span></li>
+          <li><span class="lang-en">Plough 2–3 times, repair bunds so water stays in, and level the field so water depth is even.</span><span class="lang-ta">2–3 முறை உழவும்; நீர் வெளியேறாதபடி வரப்புகளைச் சீரமைக்கவும்; நீர் ஆழம் சீராக இருக்க வயலைச் சமன் செய்யவும்.</span></li>
+          <li><span class="lang-en">Puddle the field 1–2 days before transplanting and apply the basal organic inputs at final puddling.</span><span class="lang-ta">நடவுக்கு 1–2 நாள் முன் சேறு கலக்கி, கடைசி சேறு கலக்கலில் அடியுரமாக இயற்கை உள்ளீடுகளை இடவும்.</span></li>
+        </ul>
+        <h3><span class="lang-en">Basal nutrition</span><span class="lang-ta">அடியுரம்</span></h3>
+        <ul>
+          <li><span class="lang-en">Quantities per acre (slurry, vermicompost, neem cake, biofertilizers) are on <a href="paddy-crop-plan.html" class="lnk">Paddy crop nutrition</a>.</span><span class="lang-ta">ஏக்கருக்கான அளவுகள் (சாணக் கழிவு, மண்புழு உரம், வேப்பம் புண்ணாக்கு, உயிர் உரங்கள்) <a href="paddy-crop-plan.html" class="lnk">நெல் பயிர் ஊட்டச்சத்து</a> பக்கத்தில் உள்ளன.</span></li>
+        </ul>
+      </div>
+    </details>
+    <details class="stage-panel" id="stage-nursery">
+      <summary>
+        <span class="st-no" style="background:#43a047">2</span>
+        <span class="st-txt"><span class="st-title">🌱 <span class="lang-en">Nursery preparation</span><span class="lang-ta">நாற்றங்கால் தயாரிப்பு</span></span><span class="st-days"><span class="lang-en">Day −25 to 0 (seedlings 20–25 days old)</span><span class="lang-ta">நாள் −25 முதல் 0 வரை (20–25 நாள் நாற்று)</span></span></span>
+      </summary>
+      <div class="st-body">
+        <p class="st-sum"><span class="lang-en">Choose good seed, treat it, and raise strong seedlings in a fertile, sunny nursery.</span><span class="lang-ta">நல்ல விதையைத் தேர்ந்தெடுத்து, விதை நேர்த்தி செய்து, வளமான வெயில் படும் நாற்றங்காலில் வலுவான நாற்றுகளை வளர்த்தல்.</span></p>
+        <div class="media-slot" data-slot="nursery"></div>
+        <h3><span class="lang-en">Selecting quality seeds</span><span class="lang-ta">தரமான விதைத் தேர்வு</span></h3>
+        <ul>
+          <li><span class="lang-en">Use certified or well-saved seed of a variety suited to your season and water (short, medium or long duration).</span><span class="lang-ta">உங்கள் பருவம் & நீர் வசதிக்கு ஏற்ற ரகத்தின் (குறுகிய, மத்திய, நீண்ட கால) சான்று பெற்ற அல்லது நன்கு சேமித்த விதையைப் பயன்படுத்தவும்.</span></li>
+          <li><span class="lang-en">Prefer disease-tolerant traditional or improved varieties; avoid broken, discoloured or untreated seed.</span><span class="lang-ta">நோய் தாங்கும் பாரம்பரிய / மேம்படுத்தப்பட்ட ரகங்களைத் தேர்வு செய்யவும்; உடைந்த, நிறம் மாறிய விதைகளைத் தவிர்க்கவும்.</span></li>
+          <li><span class="lang-en">Seed rate per acre: about 20–25 kg for normal transplanting; 2–3 kg for SRI.</span><span class="lang-ta">ஏக்கருக்கு விதை அளவு: சாதாரண நடவுக்கு சுமார் 20–25 கிலோ; SRI முறைக்கு 2–3 கிலோ.</span></li>
+          <li><span class="lang-en">Salt-water test: put seed in salt water (a fresh egg should float); discard the seeds that float, wash the rest in clean water.</span><span class="lang-ta">உப்பு நீர் சோதனை: உப்பு நீரில் (புதிய முட்டை மிதக்கும் அளவு) விதையை இடவும்; மிதக்கும் விதைகளை நீக்கி, மீதியை நல்ல நீரில் கழுவவும்.</span></li>
+        </ul>
+        <h3><span class="lang-en">Seed treatment</span><span class="lang-ta">விதை நேர்த்தி</span></h3>
+        <ul>
+          <li><span class="lang-en">Soak seed in Beejamirtham or treat with Pseudomonas fluorescens (10 g per kg seed) to protect against seed- and soil-borne disease.</span><span class="lang-ta">விதை மற்றும் மண் வழி நோய்களைத் தடுக்க விதையை பீஜாமிர்தத்தில் ஊறவைக்கவும் அல்லது சூடோமோனாஸ் (கிலோ விதைக்கு 10 கி) கொண்டு நேர்த்தி செய்யவும்.</span></li>
+          <li><span class="lang-en">Add Azospirillum + Phosphobacteria (biofertilizer seed coating) for better roots and early growth.</span><span class="lang-ta">நல்ல வேர் & ஆரம்ப வளர்ச்சிக்கு அசோஸ்பைரில்லம் + பாஸ்போபாக்டீரியா உயிர் உர விதை நேர்த்தி செய்யவும்.</span></li>
+          <li><span class="lang-en">Soak 12–24 hours, then keep moist in a gunny bag 24 hours until the seeds sprout. Sow within the day.</span><span class="lang-ta">12–24 மணி நேரம் ஊறவைத்து, சாக்கில் 24 மணி நேரம் ஈரமாக வைத்து முளைகட்டவும். அதே நாளில் விதைக்கவும்.</span></li>
+          <li><span class="lang-en">Recipes: <a href="complete-inputs-guide-new.html" class="lnk">Organic fertiliser &amp; pest inputs</a>.</span><span class="lang-ta">தயாரிப்பு முறைகள்: <a href="complete-inputs-guide-new.html" class="lnk">இயற்கை உரம் &amp; பூச்சி கட்டுப்பாட்டு உள்ளீடுகள்</a>.</span></li>
+        </ul>
+        <h3><span class="lang-en">Nursery bed</span><span class="lang-ta">நாற்றங்கால் படுக்கை</span></h3>
+        <ul>
+          <li><span class="lang-en">About 8 cents of nursery per acre of main field, in fertile, sunny, weed-free soil close to water.</span><span class="lang-ta">ஒரு ஏக்கர் நடவுக்கு சுமார் 8 சென்ட் நாற்றங்கால்; வளமான, வெயில் படும், களையற்ற, நீர் அருகில் உள்ள இடம்.</span></li>
+          <li><span class="lang-en">Mix well-decomposed compost or vermicompost into the bed; make raised beds with drainage channels.</span><span class="lang-ta">நன்கு மக்கிய தொழு உரம் / மண்புழு உரத்தைக் கலந்து, வடிகால் வாய்க்காலுடன் மேட்டுப் பாத்திகள் அமைக்கவும்.</span></li>
+          <li><span class="lang-en">Keep a thin film of water; spray Jeevamirtham once around day 10–12.</span><span class="lang-ta">மெல்லிய நீர்ப்படலம் வைக்கவும்; 10–12-ஆம் நாளில் ஒருமுறை ஜீவாமிர்தம் தெளிக்கவும்.</span></li>
+          <li><span class="lang-en">Seedlings are ready in 20–25 days (8–14 days for SRI).</span><span class="lang-ta">நாற்றுகள் 20–25 நாளில் தயார் (SRI-க்கு 8–14 நாள்).</span></li>
+        </ul>
+      </div>
+    </details>
+    <details class="stage-panel" id="stage-transplanting">
+      <summary>
+        <span class="st-no" style="background:#00897b">3</span>
+        <span class="st-txt"><span class="st-title">🌾 <span class="lang-en">Transplanting</span><span class="lang-ta">நடவு</span></span><span class="st-days"><span class="lang-en">Day 0</span><span class="lang-ta">நாள் 0</span></span></span>
+      </summary>
+      <div class="st-body">
+        <p class="st-sum"><span class="lang-en">Plant young, healthy seedlings shallow and with enough space.</span><span class="lang-ta">இளம், ஆரோக்கியமான நாற்றுகளை ஆழமில்லாமல், போதுமான இடைவெளியுடன் நடவு செய்தல்.</span></p>
+        <div class="media-slot" data-slot="transplanting"></div>
+        <h3><span class="lang-en">How to plant</span><span class="lang-ta">நடவு முறை</span></h3>
+        <ul>
+          <li><span class="lang-en">Pull seedlings gently, dip the roots in Trichoderma / Pseudomonas solution, and plant the same day.</span><span class="lang-ta">நாற்றுகளை மெதுவாகப் பறித்து, வேர்களை டிரைக்கோடெர்மா / சூடோமோனாஸ் கரைசலில் நனைத்து, அதே நாளில் நடவும்.</span></li>
+          <li><span class="lang-en">Normal method: 2–3 seedlings per hill at about 20 × 15 cm. SRI: 1 seedling per hill at 25 × 25 cm.</span><span class="lang-ta">சாதாரண முறை: குத்துக்கு 2–3 நாற்று, சுமார் 20 × 15 செ.மீ. SRI: குத்துக்கு 1 நாற்று, 25 × 25 செ.மீ.</span></li>
+          <li><span class="lang-en">Plant shallow (2–3 cm). Leave a 30 cm walking path every 2–3 m for air flow and easy pest checks.</span><span class="lang-ta">ஆழமில்லாமல் (2–3 செ.மீ.) நடவும். காற்றோட்டம் & பூச்சி கண்காணிப்புக்கு 2–3 மீட்டருக்கு ஒரு 30 செ.மீ. நடைபாதை விடவும்.</span></li>
+          <li><span class="lang-en">Keep only 2–3 cm water for the first week; apply Jeevamirtham with irrigation water.</span><span class="lang-ta">முதல் வாரம் 2–3 செ.மீ. நீர் மட்டும் வைக்கவும்; பாசன நீருடன் ஜீவாமிர்தம் விடவும்.</span></li>
+        </ul>
+      </div>
+    </details>
+    <details class="stage-panel" id="stage-tillering">
+      <summary>
+        <span class="st-no" style="background:#7cb342">4</span>
+        <span class="st-txt"><span class="st-title">🌿 <span class="lang-en">Tillering & weed control</span><span class="lang-ta">தூர் கட்டுதல் & களை கட்டுப்பாடு</span></span><span class="st-days"><span class="lang-en">Day 10 to 40</span><span class="lang-ta">நாள் 10 முதல் 40 வரை</span></span></span>
+      </summary>
+      <div class="st-body">
+        <p class="st-sum"><span class="lang-en">Keep the first 30–45 days weed-free and feed the crop for strong tillers.</span><span class="lang-ta">முதல் 30–45 நாள் களையில்லாமல் வைத்து, வலுவான தூர்களுக்கு ஊட்டமளித்தல்.</span></p>
+        <div class="media-slot" data-slot="tillering"></div>
+        <h3><span class="lang-en">Weed control without herbicides</span><span class="lang-ta">களைக்கொல்லி இல்லாத களை கட்டுப்பாடு</span></h3>
+        <ul>
+          <li><span class="lang-en">Run a cono-weeder / rotary weeder at about day 10–15, 25 and 40; it also airs the soil and pushes weeds back in as manure.</span><span class="lang-ta">சுமார் 10–15, 25, 40-ஆம் நாளில் கோனோ வீடர் ஓட்டவும்; இது மண்ணுக்குக் காற்றோட்டம் தருவதுடன் களைகளை உரமாக மண்ணில் புதைக்கிறது.</span></li>
+          <li><span class="lang-en">Hand-pull weeds left near the hills.</span><span class="lang-ta">குத்துகளுக்கு அருகில் உள்ள களைகளைக் கையால் பிடுங்கவும்.</span></li>
+        </ul>
+        <h3><span class="lang-en">Nutrition & water</span><span class="lang-ta">ஊட்டம் & நீர்</span></h3>
+        <ul>
+          <li><span class="lang-en">Day 20 tillering dose (slurry, Jeevamirtham, Panchagavyam 3%, Meen Amilam): see <a href="paddy-crop-plan.html" class="lnk">Paddy crop nutrition</a>.</span><span class="lang-ta">20-ஆம் நாள் தூர் கட்டும் அளவு (சாணக் கழிவு, ஜீவாமிர்தம், பஞ்சகவ்யம் 3%, மீன் அமிலம்): <a href="paddy-crop-plan.html" class="lnk">நெல் பயிர் ஊட்டச்சத்து</a> பார்க்கவும்.</span></li>
+          <li><span class="lang-en">Use alternate wetting and drying (AWD); drain the field 5–7 days at maximum tillering (around day 35–40) for strong stems. Details: <a href="crops-water-management.html" class="lnk">Crops water management</a>.</span><span class="lang-ta">மாற்று நனைத்தல் & உலர்த்தல் (AWD) பின்பற்றவும்; உச்ச தூர் கட்டும் நிலையில் (சுமார் 35–40-ஆம் நாள்) 5–7 நாள் வயலை வடித்தால் தண்டு வலுவாகும். விவரம்: <a href="crops-water-management.html" class="lnk">பயிர் நீர் மேலாண்மை</a>.</span></li>
+          <li><span class="lang-en">Avoid too much nitrogen — soft growth attracts planthoppers and blast.</span><span class="lang-ta">அதிக நைட்ரஜனைத் தவிர்க்கவும் — மென்மையான வளர்ச்சி புகையான் & குலை நோயை ஈர்க்கும்.</span></li>
+        </ul>
+      </div>
+    </details>
+    <details class="stage-panel" id="stage-panicle">
+      <summary>
+        <span class="st-no" style="background:#fb8c00">5</span>
+        <span class="st-txt"><span class="st-title">🌾 <span class="lang-en">Panicle initiation</span><span class="lang-ta">கதிர் உருவாகும் நிலை</span></span><span class="st-days"><span class="lang-en">Day 45 to 55</span><span class="lang-ta">நாள் 45 முதல் 55 வரை</span></span></span>
+      </summary>
+      <div class="st-body">
+        <p class="st-sum"><span class="lang-en">The ear starts forming inside the stem — nitrogen plus potassium and steady water.</span><span class="lang-ta">தண்டுக்குள் கதிர் உருவாகத் தொடங்கும் — நைட்ரஜன் + பொட்டாசியம், சீரான நீர்.</span></p>
+        <div class="media-slot" data-slot="panicle"></div>
+        <h3><span class="lang-en">What to do</span><span class="lang-ta">செய்ய வேண்டியவை</span></h3>
+        <ul>
+          <li><span class="lang-en">Apply the Day 45 dose (slurry, wood ash 25 kg, Jeevamirtham, Panchagavyam, coconut milk + buttermilk): see <a href="paddy-crop-plan.html" class="lnk">Paddy crop nutrition</a>.</span><span class="lang-ta">45-ஆம் நாள் அளவை (சாணக் கழிவு, சாம்பல் 25 கிலோ, ஜீவாமிர்தம், பஞ்சகவ்யம், தேங்காய்ப் பால் + மோர்) இடவும்: <a href="paddy-crop-plan.html" class="lnk">நெல் பயிர் ஊட்டச்சத்து</a>.</span></li>
+          <li><span class="lang-en">Keep 2–5 cm water from now until flowering — water stress now means fewer grains.</span><span class="lang-ta">இப்போதிலிருந்து பூக்கும் வரை 2–5 செ.மீ. நீர் வைக்கவும் — இப்போது நீர் பற்றாக்குறை என்றால் மணிகள் குறையும்.</span></li>
+          <li><span class="lang-en">Watch for stem borer, leaf folder and sheath blight: <a href="paddy-pests-diseases.html" class="lnk">Paddy pests &amp; diseases</a>.</span><span class="lang-ta">தண்டுத் துளைப்பான், இலைச் சுருட்டுப் புழு, இலை உறை கருகல் கவனிக்கவும்: <a href="paddy-pests-diseases.html" class="lnk">நெல் பூச்சிகள் &amp; நோய்கள்</a>.</span></li>
+        </ul>
+      </div>
+    </details>
+    <details class="stage-panel" id="stage-flowering">
+      <summary>
+        <span class="st-no" style="background:#f9a825">6</span>
+        <span class="st-txt"><span class="st-title">🌼 <span class="lang-en">Booting & flowering</span><span class="lang-ta">பொதி & பூக்கும் நிலை</span></span><span class="st-days"><span class="lang-en">Day 60 to 80</span><span class="lang-ta">நாள் 60 முதல் 80 வரை</span></span></span>
+      </summary>
+      <div class="st-body">
+        <p class="st-sum"><span class="lang-en">Protect flowering — no water stress, no late nitrogen, no sprays during pollination hours.</span><span class="lang-ta">பூக்கும் நிலையைப் பாதுகாக்கவும் — நீர் பற்றாக்குறை கூடாது, தாமத நைட்ரஜன் கூடாது, மகரந்தச் சேர்க்கை நேரத்தில் தெளிப்பு கூடாது.</span></p>
+        <div class="media-slot" data-slot="flowering"></div>
+        <h3><span class="lang-en">What to do</span><span class="lang-ta">செய்ய வேண்டியவை</span></h3>
+        <ul>
+          <li><span class="lang-en">Booting dose (day 60–70): small slurry dose, ash spray, Panchagavyam + neem oil — see <a href="paddy-crop-plan.html" class="lnk">Paddy crop nutrition</a>.</span><span class="lang-ta">பொதி நிலை அளவு (நாள் 60–70): குறைந்த சாணக் கழிவு, சாம்பல் தெளிப்பு, பஞ்சகவ்யம் + வேப்ப எண்ணெய் — <a href="paddy-crop-plan.html" class="lnk">நெல் பயிர் ஊட்டச்சத்து</a>.</span></li>
+          <li><span class="lang-en">No slurry after 50% flowering — late nitrogen delays maturity and invites disease.</span><span class="lang-ta">50% பூத்த பிறகு சாணக் கழிவு வேண்டாம் — தாமத நைட்ரஜன் முதிர்ச்சியைத் தாமதப்படுத்தி நோயை வரவழைக்கும்.</span></li>
+          <li><span class="lang-en">Spray only in the evening; flowers open and pollinate between about 9 am and 1 pm.</span><span class="lang-ta">மாலையில் மட்டும் தெளிக்கவும்; காலை சுமார் 9 முதல் மதியம் 1 வரை பூக்கள் திறந்து மகரந்தச் சேர்க்கை நடக்கும்.</span></li>
+          <li><span class="lang-en">Keep the field flooded with shallow water through flowering.</span><span class="lang-ta">பூக்கும் காலம் முழுவதும் வயலில் ஆழமில்லா நீர் வைக்கவும்.</span></li>
+        </ul>
+      </div>
+    </details>
+    <details class="stage-panel" id="stage-grain-filling">
+      <summary>
+        <span class="st-no" style="background:#c0a000">7</span>
+        <span class="st-txt"><span class="st-title">🍚 <span class="lang-en">Grain filling & ripening</span><span class="lang-ta">மணி பிடித்தல் & முதிர்ச்சி</span></span><span class="st-days"><span class="lang-en">Day 80 to 100</span><span class="lang-ta">நாள் 80 முதல் 100 வரை</span></span></span>
+      </summary>
+      <div class="st-body">
+        <p class="st-sum"><span class="lang-en">Grains fill from milky to hard dough; reduce water as the crop ripens.</span><span class="lang-ta">மணிகள் பால் நிலையிலிருந்து கெட்டியாகும்; பயிர் முதிரும் போது நீரைக் குறைக்கவும்.</span></p>
+        <div class="media-slot" data-slot="grain-filling"></div>
+        <h3><span class="lang-en">What to do</span><span class="lang-ta">செய்ய வேண்டியவை</span></h3>
+        <ul>
+          <li><span class="lang-en">Spray Meen Amilam once at the milky stage for better grain weight.</span><span class="lang-ta">மணி எடை கூட பால் பிடிக்கும் நிலையில் ஒருமுறை மீன் அமிலம் தெளிக்கவும்.</span></li>
+          <li><span class="lang-en">Keep the soil moist until the dough stage, then stop irrigation and drain the field 10–15 days before harvest.</span><span class="lang-ta">மாவு நிலை வரை மண்ணை ஈரமாக வைத்து, அறுவடைக்கு 10–15 நாள் முன் பாசனத்தை நிறுத்தி வயலை வடிக்கவும்.</span></li>
+          <li><span class="lang-en">Guard against birds and rats; keep checking for ear head bug and false smut.</span><span class="lang-ta">பறவைகள் & எலிகளிடமிருந்து பாதுகாக்கவும்; கதிர் நாவாய்ப் பூச்சி, பொய்க் கரிப்பூட்டை கவனிக்கவும்.</span></li>
+        </ul>
+      </div>
+    </details>
+    <details class="stage-panel" id="stage-harvest">
+      <summary>
+        <span class="st-no" style="background:#6d4c41">8</span>
+        <span class="st-txt"><span class="st-title">🧺 <span class="lang-en">Harvest & storage</span><span class="lang-ta">அறுவடை & சேமிப்பு</span></span><span class="st-days"><span class="lang-en">Day 100 to 110 (about 30 days after 50% flowering)</span><span class="lang-ta">நாள் 100 முதல் 110 வரை (50% பூத்து சுமார் 30 நாள் கழித்து)</span></span></span>
+      </summary>
+      <div class="st-body">
+        <p class="st-sum"><span class="lang-en">Harvest at the right time and dry the grain well before storing.</span><span class="lang-ta">சரியான நேரத்தில் அறுவடை செய்து, சேமிக்கும் முன் நன்கு உலர்த்தவும்.</span></p>
+        <div class="media-slot" data-slot="harvest"></div>
+        <h3><span class="lang-en">When and how</span><span class="lang-ta">எப்போது, எப்படி</span></h3>
+        <ul>
+          <li><span class="lang-en">Harvest when 80–85% of grains on the panicle are golden and hard. Too early lowers grain weight; too late causes shattering and losses.</span><span class="lang-ta">கதிரில் 80–85% மணிகள் பொன்னிறமாகவும் கெட்டியாகவும் ஆனதும் அறுவடை செய்யவும். முன்னதாக அறுத்தால் எடை குறையும்; தாமதமானால் உதிர்ந்து இழப்பு ஏற்படும்.</span></li>
+          <li><span class="lang-en">Thresh soon after cutting; dry grain in the sun to 12–14% moisture (a bitten grain breaks with a clean crack).</span><span class="lang-ta">அறுத்தவுடன் கதிரடிக்கவும்; ஈரப்பதம் 12–14% வரும் வரை வெயிலில் உலர்த்தவும் (கடித்தால் மணி 'டக்' என்று உடைய வேண்டும்).</span></li>
+          <li><span class="lang-en">Store in clean, dry bags or bins on wooden pallets; add dried neem leaves to keep storage pests away.</span><span class="lang-ta">சுத்தமான, உலர்ந்த சாக்குகள் / கலன்களில் மரப் பலகை மேல் சேமிக்கவும்; சேமிப்புப் பூச்சிகளைத் தடுக்க உலர்ந்த வேப்பிலை சேர்க்கவும்.</span></li>
+          <li><span class="lang-en">Keep the straw — it is fodder for cattle and mulch / compost for the next crop.</span><span class="lang-ta">வைக்கோலை வைத்துக்கொள்ளவும் — கால்நடைத் தீவனமாகவும் அடுத்த பயிருக்கு மூடாக்கு / மட்கு உரமாகவும் பயன்படும்.</span></li>
+        </ul>
+      </div>
+    </details>
+    <p class="note"><span class="lang-en">Scout the field once a week from transplanting to harvest. For stem borer, brown planthopper, leaf folder, blast, bacterial leaf blight and sheath blight, see <a href="paddy-pests-diseases.html" class="lnk">Paddy pests &amp; diseases</a> and <a href="organic-pest-control.html" class="lnk">Organic pest control</a>.</span><span class="lang-ta">நடவு முதல் அறுவடை வரை வாரம் ஒருமுறை வயலைக் கண்காணிக்கவும். தண்டுத் துளைப்பான், புகையான், இலைச் சுருட்டுப் புழு, குலை நோய், பாக்டீரியா இலைக் கருகல், இலை உறை கருகல் ஆகியவற்றுக்கு <a href="paddy-pests-diseases.html" class="lnk">நெல் பூச்சிகள் &amp; நோய்கள்</a> மற்றும் <a href="organic-pest-control.html" class="lnk">இயற்கை பூச்சி மேலாண்மை</a> பார்க்கவும்.</span></p>
+  </section>
+
+  <section class="tab-panel" id="tab-calendar" role="tabpanel" hidden>
+    <p class="sub"><span class="lang-en">The whole season on one timeline. Each stage lists the field tasks and the inputs to prepare in advance — Panchagavyam and fish amino (Meen Amilam) take 3–4 weeks to make, so start them early.</span><span class="lang-ta">முழுப் பருவமும் ஒரே காலவரிசையில். ஒவ்வொரு நிலைக்கும் வயல் வேலைகளும், முன்கூட்டியே தயாரிக்க வேண்டிய உள்ளீடுகளும் உள்ளன — பஞ்சகவ்யம், மீன் அமிலம் தயாரிக்க 3–4 வாரம் ஆகும், எனவே முன்பே தொடங்கவும்.</span></p>
+    <div class="gantt">
+      <div class="gantt-row">
+        <a class="g-label" href="#cal-land-prep">1. <span class="lang-en">Land preparation</span><span class="lang-ta">நிலம் தயாரிப்பு</span></a>
+        <div class="g-track"><span class="g-bar" style="left:0.0%;width:28.4%;background:#8d6e63"></span></div>
+      </div>
+      <div class="gantt-row">
+        <a class="g-label" href="#cal-nursery">2. <span class="lang-en">Nursery preparation</span><span class="lang-ta">நாற்றங்கால் தயாரிப்பு</span></a>
+        <div class="g-track"><span class="g-bar" style="left:12.9%;width:16.1%;background:#43a047"></span></div>
+      </div>
+      <div class="gantt-row">
+        <a class="g-label" href="#cal-transplanting">3. <span class="lang-en">Transplanting</span><span class="lang-ta">நடவு</span></a>
+        <div class="g-track"><span class="g-bar" style="left:29.0%;width:1.9%;background:#00897b"></span></div>
+      </div>
+      <div class="gantt-row">
+        <a class="g-label" href="#cal-tillering">4. <span class="lang-en">Tillering & weed control</span><span class="lang-ta">தூர் கட்டுதல் & களை கட்டுப்பாடு</span></a>
+        <div class="g-track"><span class="g-bar" style="left:35.5%;width:19.4%;background:#7cb342"></span></div>
+      </div>
+      <div class="gantt-row">
+        <a class="g-label" href="#cal-panicle">5. <span class="lang-en">Panicle initiation</span><span class="lang-ta">கதிர் உருவாகும் நிலை</span></a>
+        <div class="g-track"><span class="g-bar" style="left:58.1%;width:6.5%;background:#fb8c00"></span></div>
+      </div>
+      <div class="gantt-row">
+        <a class="g-label" href="#cal-flowering">6. <span class="lang-en">Booting & flowering</span><span class="lang-ta">பொதி & பூக்கும் நிலை</span></a>
+        <div class="g-track"><span class="g-bar" style="left:67.7%;width:12.9%;background:#f9a825"></span></div>
+      </div>
+      <div class="gantt-row">
+        <a class="g-label" href="#cal-grain-filling">7. <span class="lang-en">Grain filling & ripening</span><span class="lang-ta">மணி பிடித்தல் & முதிர்ச்சி</span></a>
+        <div class="g-track"><span class="g-bar" style="left:80.6%;width:12.9%;background:#c0a000"></span></div>
+      </div>
+      <div class="gantt-row">
+        <a class="g-label" href="#cal-harvest">8. <span class="lang-en">Harvest & storage</span><span class="lang-ta">அறுவடை & சேமிப்பு</span></a>
+        <div class="g-track"><span class="g-bar" style="left:93.5%;width:6.5%;background:#6d4c41"></span></div>
+      </div>
+      <div class="gantt-row g-axis"><span class="g-label"></span><div class="g-track g-ticks"><span style="left:0.0%">-45</span><span style="left:12.9%">-25</span><span style="left:29.0%">0</span><span style="left:41.9%">20</span><span style="left:58.1%">45</span><span style="left:67.7%">60</span><span style="left:80.6%">80</span><span style="left:93.5%">100</span></div></div>
+      <div class="g-zero" style="left:calc(var(--glbl) + (100% - var(--glbl)) * 0.2903)"></div>
+    </div>
+    <p class="g-legend"><span class="lang-en">Days from transplanting (dashed line = Day 0). Shift all dates for short or long duration varieties.</span><span class="lang-ta">நடவிலிருந்து நாட்கள் (கோட்டுக் கோடு = நாள் 0). குறுகிய / நீண்ட கால ரகங்களுக்கு தேதிகளை மாற்றிக்கொள்ளவும்.</span></p>
+
+    <div class="cal-card" id="cal-land-prep" style="border-left-color:#8d6e63">
+      <div class="cal-head">
+        <span class="cal-day" style="background:#8d6e63"><span class="lang-en">Day −45 to −1 (before transplanting)</span><span class="lang-ta">நாள் −45 முதல் −1 வரை (நடவுக்கு முன்)</span></span>
+        <h3>1. 🚜 <span class="lang-en">Land preparation</span><span class="lang-ta">நிலம் தயாரிப்பு</span></h3>
+        <a class="cal-open" href="#stage-land-prep" data-open="stage-land-prep"><span class="lang-en">Stage details →</span><span class="lang-ta">நிலை விவரம் →</span></a>
+      </div>
+      <div class="cal-cols">
+        <div class="cal-col"><h4>✅ <span class="lang-en">Tasks</span><span class="lang-ta">செய்ய வேண்டிய வேலைகள்</span></h4>
+          <ul>
+            <li><span class="lang-en">Sow green manure (Day −45)</span><span class="lang-ta">பசுந்தாள் உரம் விதைப்பு (நாள் −45)</span></li>
+            <li><span class="lang-en">Plough in green manure (Day −10 to −15)</span><span class="lang-ta">பசுந்தாள் உரம் மடக்கி உழவு (நாள் −15 முதல் −10)</span></li>
+            <li><span class="lang-en">Bund repair, levelling, puddling</span><span class="lang-ta">வரப்பு சீரமைப்பு, சமன், சேறு கலக்குதல்</span></li>
+            <li><span class="lang-en">Apply basal inputs at final puddling</span><span class="lang-ta">கடைசி சேறு கலக்கலில் அடியுரம் இடுதல்</span></li>
+          </ul>
+        </div>
+        <div class="cal-col prep"><h4>🧪 <span class="lang-en">Fertilizer &amp; input preparation</span><span class="lang-ta">உரம் &amp; உள்ளீடு தயாரிப்பு</span></h4>
+          <ul>
+            <li><span class="lang-en">Collect biogas slurry / cow dung</span><span class="lang-ta">உயிர்வாயு சாணக் கழிவு / சாணம் சேகரிப்பு</span></li>
+            <li><span class="lang-en">Ready vermicompost + neem cake</span><span class="lang-ta">மண்புழு உரம் + வேப்பம் புண்ணாக்கு தயார்</span></li>
+            <li><span class="lang-en">Mix Azospirillum + PSB + Trichoderma into vermicompost</span><span class="lang-ta">அசோஸ்பைரில்லம் + பாஸ்போபாக்டீரியா + டிரைக்கோடெர்மாவை மண்புழு உரத்தில் கலத்தல்</span></li>
+            <li><span class="lang-en">Start Panchagavyam now (needs ~3 weeks)</span><span class="lang-ta">பஞ்சகவ்யம் இப்போதே தொடங்கவும் (~3 வாரம் தேவை)</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="cal-card" id="cal-nursery" style="border-left-color:#43a047">
+      <div class="cal-head">
+        <span class="cal-day" style="background:#43a047"><span class="lang-en">Day −25 to 0 (seedlings 20–25 days old)</span><span class="lang-ta">நாள் −25 முதல் 0 வரை (20–25 நாள் நாற்று)</span></span>
+        <h3>2. 🌱 <span class="lang-en">Nursery preparation</span><span class="lang-ta">நாற்றங்கால் தயாரிப்பு</span></h3>
+        <a class="cal-open" href="#stage-nursery" data-open="stage-nursery"><span class="lang-en">Stage details →</span><span class="lang-ta">நிலை விவரம் →</span></a>
+      </div>
+      <div class="cal-cols">
+        <div class="cal-col"><h4>✅ <span class="lang-en">Tasks</span><span class="lang-ta">செய்ய வேண்டிய வேலைகள்</span></h4>
+          <ul>
+            <li><span class="lang-en">Select seed + salt-water test (Day −26)</span><span class="lang-ta">விதைத் தேர்வு + உப்பு நீர் சோதனை (நாள் −26)</span></li>
+            <li><span class="lang-en">Seed treatment & sprouting (Day −26 to −25)</span><span class="lang-ta">விதை நேர்த்தி & முளைகட்டுதல் (நாள் −26 முதல் −25)</span></li>
+            <li><span class="lang-en">Sow nursery (Day −25)</span><span class="lang-ta">நாற்றங்கால் விதைப்பு (நாள் −25)</span></li>
+            <li><span class="lang-en">Jeevamirtham spray (Day −13)</span><span class="lang-ta">ஜீவாமிர்தத் தெளிப்பு (நாள் −13)</span></li>
+          </ul>
+        </div>
+        <div class="cal-col prep"><h4>🧪 <span class="lang-en">Fertilizer &amp; input preparation</span><span class="lang-ta">உரம் &amp; உள்ளீடு தயாரிப்பு</span></h4>
+          <ul>
+            <li><span class="lang-en">Beejamirtham (prepare 1 day before)</span><span class="lang-ta">பீஜாமிர்தம் (1 நாள் முன் தயாரிக்கவும்)</span></li>
+            <li><span class="lang-en">Pseudomonas + Azospirillum + Phosphobacteria packets</span><span class="lang-ta">சூடோமோனாஸ் + அசோஸ்பைரில்லம் + பாஸ்போபாக்டீரியா பொட்டலங்கள்</span></li>
+            <li><span class="lang-en">Jeevamirtham (ferment 2–7 days)</span><span class="lang-ta">ஜீவாமிர்தம் (2–7 நாள் நொதித்தல்)</span></li>
+            <li><span class="lang-en">Start Meen Amilam (fish amino, ~3–4 weeks)</span><span class="lang-ta">மீன் அமிலம் தொடங்கவும் (~3–4 வாரம்)</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="cal-card" id="cal-transplanting" style="border-left-color:#00897b">
+      <div class="cal-head">
+        <span class="cal-day" style="background:#00897b"><span class="lang-en">Day 0</span><span class="lang-ta">நாள் 0</span></span>
+        <h3>3. 🌾 <span class="lang-en">Transplanting</span><span class="lang-ta">நடவு</span></h3>
+        <a class="cal-open" href="#stage-transplanting" data-open="stage-transplanting"><span class="lang-en">Stage details →</span><span class="lang-ta">நிலை விவரம் →</span></a>
+      </div>
+      <div class="cal-cols">
+        <div class="cal-col"><h4>✅ <span class="lang-en">Tasks</span><span class="lang-ta">செய்ய வேண்டிய வேலைகள்</span></h4>
+          <ul>
+            <li><span class="lang-en">Root dip and transplant</span><span class="lang-ta">வேர் நனைத்தல் & நடவு</span></li>
+            <li><span class="lang-en">Gap filling within 7 days</span><span class="lang-ta">7 நாளுக்குள் இடைவெளி நிரப்புதல்</span></li>
+            <li><span class="lang-en">Jeevamirtham with irrigation</span><span class="lang-ta">பாசன நீருடன் ஜீவாமிர்தம்</span></li>
+          </ul>
+        </div>
+        <div class="cal-col prep"><h4>🧪 <span class="lang-en">Fertilizer &amp; input preparation</span><span class="lang-ta">உரம் &amp; உள்ளீடு தயாரிப்பு</span></h4>
+          <ul>
+            <li><span class="lang-en">Trichoderma / Pseudomonas for root dip</span><span class="lang-ta">வேர் நனைக்க டிரைக்கோடெர்மா / சூடோமோனாஸ்</span></li>
+            <li><span class="lang-en">Jeevamirtham 200 L / acre</span><span class="lang-ta">ஜீவாமிர்தம் ஏக்கருக்கு 200 லி</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="cal-card" id="cal-tillering" style="border-left-color:#7cb342">
+      <div class="cal-head">
+        <span class="cal-day" style="background:#7cb342"><span class="lang-en">Day 10 to 40</span><span class="lang-ta">நாள் 10 முதல் 40 வரை</span></span>
+        <h3>4. 🌿 <span class="lang-en">Tillering & weed control</span><span class="lang-ta">தூர் கட்டுதல் & களை கட்டுப்பாடு</span></h3>
+        <a class="cal-open" href="#stage-tillering" data-open="stage-tillering"><span class="lang-en">Stage details →</span><span class="lang-ta">நிலை விவரம் →</span></a>
+      </div>
+      <div class="cal-cols">
+        <div class="cal-col"><h4>✅ <span class="lang-en">Tasks</span><span class="lang-ta">செய்ய வேண்டிய வேலைகள்</span></h4>
+          <ul>
+            <li><span class="lang-en">Cono-weeding (Day 10–15, 25, 40)</span><span class="lang-ta">கோனோ களையெடுப்பு (நாள் 10–15, 25, 40)</span></li>
+            <li><span class="lang-en">Tillering nutrition (Day 20)</span><span class="lang-ta">தூர் கட்டும் ஊட்டம் (நாள் 20)</span></li>
+            <li><span class="lang-en">Weekly pest scouting starts</span><span class="lang-ta">வாராந்திர பூச்சி கண்காணிப்பு தொடக்கம்</span></li>
+            <li><span class="lang-en">Drain 5–7 days (Day 35–40)</span><span class="lang-ta">5–7 நாள் வடித்தல் (நாள் 35–40)</span></li>
+          </ul>
+        </div>
+        <div class="cal-col prep"><h4>🧪 <span class="lang-en">Fertilizer &amp; input preparation</span><span class="lang-ta">உரம் &amp; உள்ளீடு தயாரிப்பு</span></h4>
+          <ul>
+            <li><span class="lang-en">Biogas slurry for Day 20</span><span class="lang-ta">20-ஆம் நாளுக்கு உயிர்வாயு சாணக் கழிவு</span></li>
+            <li><span class="lang-en">Panchagavyam 3% spray</span><span class="lang-ta">பஞ்சகவ்யம் 3% தெளிப்பு</span></li>
+            <li><span class="lang-en">Meen Amilam + Amirtha Karaisal</span><span class="lang-ta">மீன் அமிலம் + அமிர்தக் கரைசல்</span></li>
+            <li><span class="lang-en">Collect wood ash for Day 45</span><span class="lang-ta">45-ஆம் நாளுக்கு சாம்பல் சேகரிப்பு</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="cal-card" id="cal-panicle" style="border-left-color:#fb8c00">
+      <div class="cal-head">
+        <span class="cal-day" style="background:#fb8c00"><span class="lang-en">Day 45 to 55</span><span class="lang-ta">நாள் 45 முதல் 55 வரை</span></span>
+        <h3>5. 🌾 <span class="lang-en">Panicle initiation</span><span class="lang-ta">கதிர் உருவாகும் நிலை</span></h3>
+        <a class="cal-open" href="#stage-panicle" data-open="stage-panicle"><span class="lang-en">Stage details →</span><span class="lang-ta">நிலை விவரம் →</span></a>
+      </div>
+      <div class="cal-cols">
+        <div class="cal-col"><h4>✅ <span class="lang-en">Tasks</span><span class="lang-ta">செய்ய வேண்டிய வேலைகள்</span></h4>
+          <ul>
+            <li><span class="lang-en">Panicle initiation nutrition (Day 45)</span><span class="lang-ta">கதிர் உருவாகும் ஊட்டம் (நாள் 45)</span></li>
+            <li><span class="lang-en">Keep steady 2–5 cm water</span><span class="lang-ta">சீரான 2–5 செ.மீ. நீர்</span></li>
+            <li><span class="lang-en">Pest scouting, light traps</span><span class="lang-ta">பூச்சி கண்காணிப்பு, விளக்குப் பொறி</span></li>
+          </ul>
+        </div>
+        <div class="cal-col prep"><h4>🧪 <span class="lang-en">Fertilizer &amp; input preparation</span><span class="lang-ta">உரம் &amp; உள்ளீடு தயாரிப்பு</span></h4>
+          <ul>
+            <li><span class="lang-en">Wood ash 25 kg</span><span class="lang-ta">சாம்பல் 25 கிலோ</span></li>
+            <li><span class="lang-en">Thengai Paal + Mor (coconut milk + buttermilk)</span><span class="lang-ta">தேங்காய்ப் பால் + மோர்</span></li>
+            <li><span class="lang-en">Neem oil for booting spray</span><span class="lang-ta">பொதி நிலை தெளிப்புக்கு வேப்ப எண்ணெய்</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="cal-card" id="cal-flowering" style="border-left-color:#f9a825">
+      <div class="cal-head">
+        <span class="cal-day" style="background:#f9a825"><span class="lang-en">Day 60 to 80</span><span class="lang-ta">நாள் 60 முதல் 80 வரை</span></span>
+        <h3>6. 🌼 <span class="lang-en">Booting & flowering</span><span class="lang-ta">பொதி & பூக்கும் நிலை</span></h3>
+        <a class="cal-open" href="#stage-flowering" data-open="stage-flowering"><span class="lang-en">Stage details →</span><span class="lang-ta">நிலை விவரம் →</span></a>
+      </div>
+      <div class="cal-cols">
+        <div class="cal-col"><h4>✅ <span class="lang-en">Tasks</span><span class="lang-ta">செய்ய வேண்டிய வேலைகள்</span></h4>
+          <ul>
+            <li><span class="lang-en">Booting nutrition (Day 60–70)</span><span class="lang-ta">பொதி நிலை ஊட்டம் (நாள் 60–70)</span></li>
+            <li><span class="lang-en">Shallow water, no stress</span><span class="lang-ta">ஆழமில்லா நீர், பற்றாக்குறை கூடாது</span></li>
+            <li><span class="lang-en">Evening sprays only</span><span class="lang-ta">மாலையில் மட்டும் தெளிப்பு</span></li>
+            <li><span class="lang-en">Watch for neck blast & ear head bug</span><span class="lang-ta">கழுத்துக் குலை நோய் & கதிர் நாவாய்ப் பூச்சி கவனிப்பு</span></li>
+          </ul>
+        </div>
+        <div class="cal-col prep"><h4>🧪 <span class="lang-en">Fertilizer &amp; input preparation</span><span class="lang-ta">உரம் &amp; உள்ளீடு தயாரிப்பு</span></h4>
+          <ul>
+            <li><span class="lang-en">Ash spray 2 kg (1 kg per 10 L)</span><span class="lang-ta">சாம்பல் தெளிப்பு 2 கிலோ (10 லி-க்கு 1 கிலோ)</span></li>
+            <li><span class="lang-en">Panchagavyam + neem oil</span><span class="lang-ta">பஞ்சகவ்யம் + வேப்ப எண்ணெய்</span></li>
+            <li><span class="lang-en">E.M foliar 1:500</span><span class="lang-ta">E.M இலைத் தெளிப்பு 1:500</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="cal-card" id="cal-grain-filling" style="border-left-color:#c0a000">
+      <div class="cal-head">
+        <span class="cal-day" style="background:#c0a000"><span class="lang-en">Day 80 to 100</span><span class="lang-ta">நாள் 80 முதல் 100 வரை</span></span>
+        <h3>7. 🍚 <span class="lang-en">Grain filling & ripening</span><span class="lang-ta">மணி பிடித்தல் & முதிர்ச்சி</span></h3>
+        <a class="cal-open" href="#stage-grain-filling" data-open="stage-grain-filling"><span class="lang-en">Stage details →</span><span class="lang-ta">நிலை விவரம் →</span></a>
+      </div>
+      <div class="cal-cols">
+        <div class="cal-col"><h4>✅ <span class="lang-en">Tasks</span><span class="lang-ta">செய்ய வேண்டிய வேலைகள்</span></h4>
+          <ul>
+            <li><span class="lang-en">Meen Amilam spray (milky stage)</span><span class="lang-ta">மீன் அமிலத் தெளிப்பு (பால் நிலை)</span></li>
+            <li><span class="lang-en">Stop water, drain (Day 90–95)</span><span class="lang-ta">நீர் நிறுத்தி வடித்தல் (நாள் 90–95)</span></li>
+            <li><span class="lang-en">Bird & rat control</span><span class="lang-ta">பறவை & எலி கட்டுப்பாடு</span></li>
+          </ul>
+        </div>
+        <div class="cal-col prep"><h4>🧪 <span class="lang-en">Fertilizer &amp; input preparation</span><span class="lang-ta">உரம் &amp; உள்ளீடு தயாரிப்பு</span></h4>
+          <ul>
+            <li><span class="lang-en">Meen Amilam (ready from nursery start)</span><span class="lang-ta">மீன் அமிலம் (நாற்றங்கால் போது தொடங்கியது)</span></li>
+            <li><span class="lang-en">Arrange harvester / labour, tarpaulins, bags</span><span class="lang-ta">அறுவடை இயந்திரம் / ஆட்கள், தார்ப்பாய், சாக்குகள் ஏற்பாடு</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="cal-card" id="cal-harvest" style="border-left-color:#6d4c41">
+      <div class="cal-head">
+        <span class="cal-day" style="background:#6d4c41"><span class="lang-en">Day 100 to 110 (about 30 days after 50% flowering)</span><span class="lang-ta">நாள் 100 முதல் 110 வரை (50% பூத்து சுமார் 30 நாள் கழித்து)</span></span>
+        <h3>8. 🧺 <span class="lang-en">Harvest & storage</span><span class="lang-ta">அறுவடை & சேமிப்பு</span></h3>
+        <a class="cal-open" href="#stage-harvest" data-open="stage-harvest"><span class="lang-en">Stage details →</span><span class="lang-ta">நிலை விவரம் →</span></a>
+      </div>
+      <div class="cal-cols">
+        <div class="cal-col"><h4>✅ <span class="lang-en">Tasks</span><span class="lang-ta">செய்ய வேண்டிய வேலைகள்</span></h4>
+          <ul>
+            <li><span class="lang-en">Check 80–85% golden grains</span><span class="lang-ta">80–85% பொன்னிற மணிகள் சரிபார்ப்பு</span></li>
+            <li><span class="lang-en">Harvest, thresh, sun-dry</span><span class="lang-ta">அறுவடை, கதிரடித்தல், வெயிலில் உலர்த்தல்</span></li>
+            <li><span class="lang-en">Store grain; stack straw</span><span class="lang-ta">தானியம் சேமிப்பு; வைக்கோல் அடுக்குதல்</span></li>
+            <li><span class="lang-en">Plan next green manure</span><span class="lang-ta">அடுத்த பசுந்தாள் உரம் திட்டமிடல்</span></li>
+          </ul>
+        </div>
+        <div class="cal-col prep"><h4>🧪 <span class="lang-en">Fertilizer &amp; input preparation</span><span class="lang-ta">உரம் &amp; உள்ளீடு தயாரிப்பு</span></h4>
+          <ul>
+            <li><span class="lang-en">Dry neem leaves for storage</span><span class="lang-ta">சேமிப்புக்கு உலர்ந்த வேப்பிலை</span></li>
+            <li><span class="lang-en">Keep seed lot aside for next season</span><span class="lang-ta">அடுத்த பருவத்துக்கு விதை ஒதுக்கி வைத்தல்</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+ </div>
 </main>
 
 <script src="js/template.js?v=20261213a"></script>
+<script src="js/page-media.js?v=20261213a"></script>
+<script src="js/media-slots.js?v=20261206c"></script>
+<script>
+(function () {
+  var btns = document.querySelectorAll('.tab-btn');
+  function show(name) {
+    btns.forEach(function (b) {
+      var on = b.dataset.tab === name;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      document.getElementById('tab-' + b.dataset.tab).hidden = !on;
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      show(b.dataset.tab);
+      history.replaceState(null, '', b.dataset.tab === 'calendar' ? '#calendar' : location.pathname);
+    });
+  });
+  if (location.hash === '#calendar') show('calendar');
+
+  document.querySelectorAll('[data-acc]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var open = btn.dataset.acc === 'open';
+      document.querySelectorAll('.stage-panel').forEach(function (d) { d.open = open; });
+    });
+  });
+
+  // "Stage details" link in the calendar: switch tab and open that stage.
+  document.querySelectorAll('[data-open]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      show('stages');
+      var d = document.getElementById(a.dataset.open);
+      d.open = true;
+      d.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+})();
+</script>
 </body>
 </html>

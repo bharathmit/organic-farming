@@ -180,6 +180,83 @@ window.PAGE_MEDIA = {
       youtube: ""
     }
   }
+  ,
+  /* ============ paddy-cultivation-guide.html ============
+     DUMMY image + YouTube link for each stage — replace img and youtube with real ones. */
+  "paddy-cultivation-guide": {
+    "land-prep": {
+      img: "images/placeholder-stage.svg",
+      fit: "contain",
+      alt_en: "Land preparation — image coming soon",
+      caption_en: "Land preparation — replace with a real photo.",
+      caption_ta: "நிலம் தயாரிப்பு — உண்மையான படத்தை இங்கே மாற்றவும்.",
+      youtube: "https://www.youtube.com/watch?v=XXXXXXXXXXX"
+    },
+
+    "nursery": {
+      img: "images/placeholder-stage.svg",
+      fit: "contain",
+      alt_en: "Nursery preparation — image coming soon",
+      caption_en: "Nursery preparation — replace with a real photo.",
+      caption_ta: "நாற்றங்கால் தயாரிப்பு — உண்மையான படத்தை இங்கே மாற்றவும்.",
+      youtube: "https://www.youtube.com/watch?v=XXXXXXXXXXX"
+    },
+
+    "transplanting": {
+      img: "images/placeholder-stage.svg",
+      fit: "contain",
+      alt_en: "Transplanting — image coming soon",
+      caption_en: "Transplanting — replace with a real photo.",
+      caption_ta: "நடவு — உண்மையான படத்தை இங்கே மாற்றவும்.",
+      youtube: "https://www.youtube.com/watch?v=XXXXXXXXXXX"
+    },
+
+    "tillering": {
+      img: "images/placeholder-stage.svg",
+      fit: "contain",
+      alt_en: "Tillering & weed control — image coming soon",
+      caption_en: "Tillering & weed control — replace with a real photo.",
+      caption_ta: "தூர் கட்டுதல் & களை கட்டுப்பாடு — உண்மையான படத்தை இங்கே மாற்றவும்.",
+      youtube: "https://www.youtube.com/watch?v=XXXXXXXXXXX"
+    },
+
+    "panicle": {
+      img: "images/placeholder-stage.svg",
+      fit: "contain",
+      alt_en: "Panicle initiation — image coming soon",
+      caption_en: "Panicle initiation — replace with a real photo.",
+      caption_ta: "கதிர் உருவாகும் நிலை — உண்மையான படத்தை இங்கே மாற்றவும்.",
+      youtube: "https://www.youtube.com/watch?v=XXXXXXXXXXX"
+    },
+
+    "flowering": {
+      img: "images/placeholder-stage.svg",
+      fit: "contain",
+      alt_en: "Booting & flowering — image coming soon",
+      caption_en: "Booting & flowering — replace with a real photo.",
+      caption_ta: "பொதி & பூக்கும் நிலை — உண்மையான படத்தை இங்கே மாற்றவும்.",
+      youtube: "https://www.youtube.com/watch?v=XXXXXXXXXXX"
+    },
+
+    "grain-filling": {
+      img: "images/placeholder-stage.svg",
+      fit: "contain",
+      alt_en: "Grain filling & ripening — image coming soon",
+      caption_en: "Grain filling & ripening — replace with a real photo.",
+      caption_ta: "மணி பிடித்தல் & முதிர்ச்சி — உண்மையான படத்தை இங்கே மாற்றவும்.",
+      youtube: "https://www.youtube.com/watch?v=XXXXXXXXXXX"
+    },
+
+    "harvest": {
+      img: "images/placeholder-stage.svg",
+      fit: "contain",
+      alt_en: "Harvest & storage — image coming soon",
+      caption_en: "Harvest & storage — replace with a real photo.",
+      caption_ta: "அறுவடை & சேமிப்பு — உண்மையான படத்தை இங்கே மாற்றவும்.",
+      youtube: "https://www.youtube.com/watch?v=XXXXXXXXXXX"
+    }
+  }
+
 
   /* Add other pages below, e.g.
   ,
