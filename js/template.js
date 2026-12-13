@@ -35,6 +35,7 @@ const headerTemplate = `
           <a href="#" class="dropdown-toggle"><span class="lang-en">Organic Farming Guide</span><span class="lang-ta">இயற்கை விவசாய வழிகாட்டி</span></a>
           <div class="dropdown-menu">
             <a href="crops-water-management.html"><span class="menu-icon">💧</span><span><span class="lang-en">Crops water management</span><span class="lang-ta">பயிர் நீர் மேலாண்மை</span></span></a>
+            <a href="organic-pest-control.html"><span class="menu-icon">🐛</span><span><span class="lang-en">Organic pest control</span><span class="lang-ta">இயற்கை பூச்சி மேலாண்மை</span></span></a>
           </div>
         </li>
         <li class="has-dropdown">
@@ -52,13 +53,21 @@ const headerTemplate = `
               </div>
             </div>
             <a href="complete-inputs-guide-new.html"><span class="menu-icon">🌱</span><span><span class="lang-en">Organic fertiliser &amp; pest inputs</span><span class="lang-ta">இயற்கை உரம் &amp; பூச்சி கட்டுப்பாட்டு உள்ளீடுகள்</span></span></a>
-            <a href="organic-pest-control.html"><span class="menu-icon">🐛</span><span><span class="lang-en">Organic pest control</span><span class="lang-ta">இயற்கை பூச்சி மேலாண்மை</span></span></a>
+            <a href="crop-nutrition.html"><span class="menu-icon">🌻</span><span><span class="lang-en">Crop Nutrition</span><span class="lang-ta">பயிர் ஊட்டச்சத்து</span></span></a>
+            <a href="crop-protection.html"><span class="menu-icon">🛡️</span><span><span class="lang-en">Crop Protection</span><span class="lang-ta">பயிர் பாதுகாப்பு</span></span></a>
           </div>
         </li>
         <li class="has-dropdown">
-          <a href="#" class="dropdown-toggle"><span class="lang-en">Crop Season Plans</span><span class="lang-ta">பயிர் பருவத் திட்டங்கள்</span></a>
+          <a href="#" class="dropdown-toggle"><span class="lang-en">Crop Solution Guide</span><span class="lang-ta">பயிர் தீர்வு வழிகாட்டி</span></a>
           <div class="dropdown-menu">
-            <a href="paddy-crop-plan.html"><span class="menu-icon">🌾</span><span><span class="lang-en">Paddy season plan (stage-wise)</span><span class="lang-ta">நெல் பருவத் திட்டம் (நிலை வாரியாக)</span></span></a>
+            <div class="has-submenu">
+              <a href="#" class="submenu-toggle"><span class="menu-icon">🌾</span><span><span class="lang-en">Paddy</span><span class="lang-ta">நெல்</span></span></a>
+              <div class="submenu">
+                <a href="paddy-cultivation-guide.html"><span class="menu-icon">🌱</span><span><span class="lang-en">Paddy cultivation guide</span><span class="lang-ta">நெல் சாகுபடி வழிகாட்டி</span></span></a>
+                <a href="paddy-crop-plan.html"><span class="menu-icon">🧪</span><span><span class="lang-en">Paddy crop nutrition</span><span class="lang-ta">நெல் பயிர் ஊட்டச்சத்து</span></span></a>
+                <a href="paddy-pests-diseases.html"><span class="menu-icon">🐛</span><span><span class="lang-en">Paddy pests &amp; diseases</span><span class="lang-ta">நெல் பூச்சிகள் &amp; நோய்கள்</span></span></a>
+              </div>
+            </div>
           </div>
         </li>
         <li class="has-dropdown">
